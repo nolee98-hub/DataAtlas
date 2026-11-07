@@ -1,0 +1,22 @@
+---
+description: User-facing screens must be built with the frontend-design and frontend-ui-engineering skills.
+alwaysApply: true
+---
+
+# Frontend skills
+
+Owner decision (D-017): every user-facing screen is built with these two skills. Read both before creating or changing UI in `prototype/`, HTML, CSS, client JavaScript, or any later page or component.
+
+1. `frontend-design` — `.agents/skills/frontend-design/SKILL.md`
+2. `frontend-ui-engineering` — `.agents/skills/frontend-ui-engineering/SKILL.md`. For interactive UI, also read `accessibility-checklist.md` in that folder.
+
+## Order
+
+1. Name the screen's job, who it is for, and its primary action. This product is a discovery catalog for developers, agent builders, and small SaaS teams in Asia and Southeast Asia. Records stay illustrative.
+2. Follow `frontend-design`. Write a short plan for color, type, layout, and principles. Revise any part that is a generic default for a page like this. Then build from that plan.
+3. Follow `frontend-ui-engineering`. Use the project's spacing and color, real copy, keyboard access, contrast, and empty, error, and loading states when those states exist. Check 320, 768, 1024, and 1440.
+4. D-011 and D-016 still win on truth and scope. Do not drop sample labels, claim a source is live or verified, or start the Phase 1 stack in order to satisfy these skills.
+
+## Done
+
+A frontend change is not done until the plan was followed and the verification list in `frontend-ui-engineering` is satisfied for the screens that changed.

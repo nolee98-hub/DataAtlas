@@ -5,8 +5,8 @@ alwaysApply: true
 
 # Feature and implementation gate
 
-When the user requests a new feature, tool, integration, or implementation, read `.aider-desk/skills/build-vs-buy/SKILL.md` and follow it before writing code or proposing a build.
+When the user requests a new feature, tool, integration, or implementation, read `.agents/skills/build-vs-buy/SKILL.md` and follow it before writing code or proposing a build.
 
-If that skill says to load `validation-first`, read `.aider-desk/skills/validation-first/SKILL.md` next.
+If that skill says to load `validation-first`, read `.agents/skills/validation-first/SKILL.md` next.
 
 This rule does not approve Phase 1. Production scaffolding still waits for an explicit approval after Experiment 1 (D-014).

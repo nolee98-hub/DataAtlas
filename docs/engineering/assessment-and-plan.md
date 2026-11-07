@@ -19,7 +19,7 @@ universal-data-marketplace/
 ├── START_HERE_CODING_AGENT.md
 ├── skills-lock.json
 ├── .cursor/rules/product-engineering.mdc
-├── .agents/skills/          # code-review + TDD skill docs only
+├── .agents/skills/          # every project skill, one folder each
 ├── prototype/
 │   └── index.html           # only runnable application artifact
 └── docs/
@@ -165,6 +165,8 @@ Core tables (names indicative):
 ## 6. Implementation roadmap (incremental)
 
 Do **not** rewrite the HTML prototype. Until D-014 is reopened, the only authorized product artifact is `prototype/index.html` plus documentation and Experiment 1.
+
+**Background application (not approved):** [discovery-bridge-v0.md](./discovery-bridge-v0.md) — a later plain-language discovery layer (3–5 candidates, how to start, structured fields). It does not authorize a backend. “Obtain the API through DataAtlas” stays out of scope because it conflicts with D-008 and D-010.
 
 **Hard stop until Experiment 1 is reviewed:** do not initialize Next.js, add PostgreSQL, create migrations, implement a backend, invent providers or verification records, or start MCP.
 

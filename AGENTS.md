@@ -11,7 +11,7 @@ Read these files before changing product behaviour:
 - `docs/experiments/experiment-1-kit.md` — interview script and blank score sheet. No results yet.
 - `docs/research/owner-context-2026-11-07.md` — owner context note and what was filed from it.
 
-Current stage: proposal and sample-data prototype. Product direction is confirmed (D-001–D-011). The engineering assessment is accepted as a provisional direction only (D-012–D-013). Phase 1 is not approved until Experiment 1 is completed and reviewed (D-014). The owner has not accepted the full proposal or approved a production build.
+Current stage: validation-style static prototype first (D-016). Product direction is confirmed (D-001–D-011). The engineering assessment is provisional (D-012–D-013). The Phase 1 stack is not approved (D-014). Technical verification of real APIs comes after the prototype has been used for observation.
 
 ## Product guardrails
 
@@ -27,7 +27,9 @@ Current stage: proposal and sample-data prototype. Product direction is confirme
 
 ## Workflow
 
-- When the user requests a new feature or implementation, read `.aider-desk/skills/build-vs-buy/SKILL.md` and follow it before writing code. If it names `validation-first`, read `.aider-desk/skills/validation-first/SKILL.md` next.
+- When the user requests a new feature or implementation, read `.agents/skills/build-vs-buy/SKILL.md` and follow it before writing code. If it names `validation-first`, read `.agents/skills/validation-first/SKILL.md` next.
+- Discovery Bridge v0 (`.cursor/rules/discovery-bridge-v0.mdc`, D-016): a validation-style static prototype comes before technical verification. Do not start the Phase 1 stack. Prototype edits stay inside plain-language input, 3–5 illustrative candidates, and local session notes.
+- Frontend (D-017, `.cursor/rules/frontend-skills.mdc`): before creating or changing any user-facing screen, read and follow `.agents/skills/frontend-design/SKILL.md` and `.agents/skills/frontend-ui-engineering/SKILL.md`. D-011 and D-016 still win on truth and scope.
 - Follow the phuryn/product-engineering workflow: proposal and clickable prototype first; owner review; plan only after the proposal is accepted; build and verify; independent review before deploy/release.
 - When available in the coding agent, use the `product` skills for discovery and `app-stack` / `ai-shipping` skills for implementation and release.
 - Do not start production infrastructure, authentication, payment, API proxying, or live crawling until the owner approves the scoped plan.

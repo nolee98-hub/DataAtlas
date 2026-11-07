@@ -71,7 +71,8 @@ Do not silently change these. Full table: [decision-log.md](./decision-log.md).
 | R-005 | North-star candidate: Weekly Successful API Connections — not catalog size or signups. |
 | R-006 | Accept this proposal only after prototype review + at least Experiment 1 in the validation plan; then approve a scoped first milestone. |
 | R-007 | Keep first catalog to 50–100 **human-verified** Asia / SEA records in a few categories before MCP or provider portal investment. |
-| R-008 | Install project-scoped `product` skills from [phuryn/product-engineering](https://github.com/phuryn/product-engineering) so Cursor always loads the same discovery workflow in this repo. |
+
+R-008 was accepted on 2026-11-08 (D-018). The `product` skills are installed in `.agents/skills/`.
 
 ## Recommendation
 
@@ -186,3 +187,5 @@ Each with agent recommendation:
 | 2026-11-07 | Product charter confirmed; prototype inspected; no user tests run. | This discovery pass | H01–H06 remain untested |
 | 2026-11-07 | Owner context note ingested. No sessions, no new providers, no scaffold. | `docs/research/owner-context-2026-11-07.md` | H07 added, untested |
 | 2026-11-07 | Market segments S1–S5 written; docs/auth pain note filed. Still no interviews. | `docs/product/market-segments.md`, `docs/research/pain-points-docs-auth-2026-11-07.md` | H01–H02 still untested |
+| 2026-11-08 | Online directory / Asia observations filed. Public RapidAPI complaints; weak public Asia-discovery threads. Still no Experiment 1 sessions. | `docs/research/online-tool-directory-asia-2026-11-08.md` | H01–H07 still untested |
+| 2026-11-08 | Discovery Bridge v0 filed as a background app plan only. No interviews attached. No build. | `docs/engineering/discovery-bridge-v0.md` | H01–H07 still untested |

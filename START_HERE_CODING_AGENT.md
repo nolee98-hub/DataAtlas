@@ -10,7 +10,11 @@ Open this folder in your coding agent:
 
 Read `AGENTS.md`, then `docs/product/product-proposal.md`, `docs/product/decision-log.md`, and `docs/product/validation-plan.md`.
 
-## 2. Install phuryn/product-engineering (in your own coding-agent environment)
+## 2. phuryn/product-engineering
+
+The `product` discovery skills are already installed for Cursor in this repository (D-018): `.agents/skills/`. Do not install `app-stack` or `ai-shipping` until the owner is ready to build and ship.
+
+## 2a. Install phuryn/product-engineering in another agent
 
 The skill collection is maintained here:
 
