@@ -1,13 +1,15 @@
 # Experiment 1 kit — prepared, not run
 
-**Updated:** 2026-11-07  
-**Status:** 0 sessions recorded. Do not fill this file with imagined participants.  
+**Updated:** 2026-11-12  
+**Status:** 0 sessions recorded. **Deferred under D-024** (post-usable-product validation). Do not fill this file with imagined participants. Do not treat deferred as completed.  
+**Recruitment:** [experiment-1-recruitment-log.md](./experiment-1-recruitment-log.md). **Records folder:** [experiment-1-session-records/](./experiment-1-session-records/).  
 **Rules and bars:** [validation-plan.md](../product/validation-plan.md). This kit does not add thresholds.  
-**Hypotheses in the room:** H01, H02, H03. The agent question informs H07 only. It does not change the pass/fail bars.
+**Hypotheses in the room:** H01, H02, H03. The agent question informs H07 only. It does not change the pass/fail bars.  
+**Also watch (Discovery Bridge draft, no new bar):** could they say the need in everyday language, pick an option, and explain how they would start? Continue / abandon / why. See [discovery-bridge-v0.md](../engineering/discovery-bridge-v0.md).
 
 ## Who to recruit
 
-8–10 people who recently looked for an external API or dataset. Prefer **S1** Asia-data independent builders ([market-segments.md](../product/market-segments.md)); include **S2** agent builders when available (R-004). The accepted range stays 8–10 (D-014).
+8–10 people who recently looked for an external API or dataset. Prefer **S1** Asia-data independent builders ([market-segments.md](../product/market-segments.md)); include **S2** agent builders when available (R-004). **Geography (D-022):** Hong Kong first; other Asia/SEA only as overflow. Do not recruit **S6** or **S7**. The accepted range stays 8–10 (D-014).
 
 If fewer than 10 finish, do **not** rescale “6/10” into a new percentage. Mark any bar that cannot be scored against 10 completed sessions as not yet evaluable, and review that with the owner.
 

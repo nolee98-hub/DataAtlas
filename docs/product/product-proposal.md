@@ -1,7 +1,7 @@
-# Product proposal — DataAtlas (working name)
+# Product proposal — KnowTheShape (working name)
 
-**Updated:** 2026-11-07  
-**Status:** Direction confirmed (D-001–D-011). Engineering direction provisional (D-012–D-013). Phase 1 **not** approved (D-014). Machine-readable / agent-friendly shape required, depth undecided (D-015). Full proposal **not accepted**.  
+**Updated:** 2026-11-12  
+**Status:** Direction confirmed (D-001–D-011). Priority exploration hypothesis: **Regional API Discovery / Asia–SEA** (D-020) — strategy choice, **not** validated demand. Ecosystem research frame (D-021) does not replace D-020 or prove H01. **Initial exploration market: Hong Kong** (D-022); Asia vision unchanged. Research frame (D-023) plus **D-024:** current stage is evidence-led research; Experiment 1 retained but **deferred** (0/10, not completed). Engineering provisional (D-012–D-013). Phase 1 **not** approved (D-014). Desk Research First (D-019). Machine-readable / agent-friendly shape required, depth undecided (D-015). Full proposal **not accepted**.  
 **Prototype:** [`prototype/index.html`](../../prototype/index.html) (sample data only)  
 **Related:** [competitor-analysis.md](./competitor-analysis.md) · [target-users.md](./target-users.md) · [mvp-scope.md](./mvp-scope.md) · [validation-plan.md](./validation-plan.md) · [decision-log.md](./decision-log.md)
 
@@ -27,7 +27,7 @@ Do not silently change these. Full table: [decision-log.md](./decision-log.md).
 | D-002 | Long-term customer scope is cross-industry / all customer types. |
 | D-003 | Grow supply and users before meaningful monetisation. |
 | D-004 | Asia / Southeast Asia is the initial regional focus. |
-| D-005 | Working name is DataAtlas (not final brand). |
+| D-005 | Working name is KnowTheShape (not final brand). |
 | D-006 | First product is a discovery catalog — not reseller, warehouse, or API proxy. |
 | D-007 | Initial users: developers, AI agent builders, and small SaaS teams. |
 | D-008 | First integration model is BYOK. |
@@ -36,6 +36,12 @@ Do not silently change these. Full table: [decision-log.md](./decision-log.md).
 | D-011 | Do not claim an API is live, verified, or available without evidence. |
 | D-014 | Phase 1 is not approved until Experiment 1 is reviewed. |
 | D-015 | Stay machine-readable and agent-friendly. Automation depth is not approved. |
+| D-019 | Desk Research First — evidence prep only; does not complete Experiment 1. |
+| D-020 | Priority exploration: Regional API Discovery (Asia/SEA). Not market validation. |
+| D-021 | Ecosystem research frame (hub + open-source reuse). Does not replace D-020, prove H01, or approve build. |
+| D-022 | Initial exploration market: Hong Kong. Asia vision unchanged. Not validated demand. |
+| D-023 | Next research frame: coverage sample, paper integration architecture, Experiment 1 as the use gate (0/10). Does not change D-014, D-020, or D-021. |
+| D-024 | Experiment 1 deferred to post-usable-product validation; evidence-led research is the current stage. Bars unchanged. D-014 not lifted. |
 
 ## B. Unvalidated hypotheses
 
@@ -55,12 +61,12 @@ Do not silently change these. Full table: [decision-log.md](./decision-log.md).
 
 - No customer interviews, task studies, or usage analytics yet.
 - No hands-on audit of Asia / Southeast Asia coverage quality on RapidAPI, API.market, Postman, or APIs.io versus our proposed fields.
-- No verified real catalog (prototype uses six invented sample listings).
+- No verified real catalog (prototype uses invented sample listings, including illustrative Hong Kong entries for Experiment 1 relevance).
 - No acceptance of beachhead narrowing (R-004) versus serving all of D-007 equally.
 - No accepted north-star metric (R-005 remains a candidate).
 - Provisional stack only (D-013). Phase 1 is not approved (D-014).
 - No proof that Asia-focused API discovery marketplaces are scarce. The owner note treats that as a hypothesis.
-- No trademark / domain decision for DataAtlas.
+- No trademark / domain decision for KnowTheShape.
 - Willingness to pay is **out of scope for MVP monetisation** (D-003, D-010) but remains unknown for later.
 
 ## D. Recommendations (not owner decisions)
@@ -88,7 +94,7 @@ Do **not** begin as a reseller, proxy gateway, raw-data warehouse, or universal 
 
 **Positioning draft:** Find the right data source before you write the integration.
 
-**Product promise (hypothesis):** DataAtlas helps builders discover and evaluate Asian APIs and datasets in one place, so they spend less time searching scattered documentation and less time discovering access and quality constraints after implementation starts.
+**Product promise (hypothesis):** KnowTheShape helps builders discover and evaluate Asian APIs and datasets in one place, so they spend less time searching scattered documentation and less time discovering access and quality constraints after implementation starts.
 
 ## Discovery evaluation (2026-11-07)
 
@@ -189,3 +195,10 @@ Each with agent recommendation:
 | 2026-11-07 | Market segments S1–S5 written; docs/auth pain note filed. Still no interviews. | `docs/product/market-segments.md`, `docs/research/pain-points-docs-auth-2026-11-07.md` | H01–H02 still untested |
 | 2026-11-08 | Online directory / Asia observations filed. Public RapidAPI complaints; weak public Asia-discovery threads. Still no Experiment 1 sessions. | `docs/research/online-tool-directory-asia-2026-11-08.md` | H01–H07 still untested |
 | 2026-11-08 | Discovery Bridge v0 filed as a background app plan only. No interviews attached. No build. | `docs/engineering/discovery-bridge-v0.md` | H01–H07 still untested |
+| 2026-11-11 | Desk Research First (D-019). WS1 first pass filed. Not Experiment 1. No Phase 1. Bars unchanged. | `docs/research/desk-research/` | H01–H07 still untested by interviews |
+| 2026-11-11 | Direction A Regional API Discovery as priority exploration (D-020). WS1 Asia Gap Closure started. | `docs/research/desk-research/ws1-asia-gap-closure.md` | H01 Asia still unproven |
+| 2026-11-11 | Ecosystem frame filed (D-021). Reuse question is R-009 only — not a new H07. No build. | `docs/research/desk-research/ws1-ecosystem-reuse.md` | H01 still unproven; RQ-REUSE not accepted |
+| 2026-11-11 | Hong Kong set as initial exploration market (D-022). Supply counts checked. No catalog or demo built. | `docs/research/desk-research/hk-initial-focus.md` | H01 still unproven |
+| 2026-11-11 | Next-stage frame filed (D-023): coverage sample, paper integration, Experiment 1 still 0/10. No build. | `docs/research/next-stage-research-framework.md` | H01 still untested by interviews |
+| 2026-11-11 | Coverage sample n=40 rates filed; integration paper filed; Experiment 1 recruitment opened; sessions still 0/10. No Phase 1. | `docs/research/hong-kong/coverage-sample-results.md`, `integration-architecture-paper.md`, `docs/experiments/experiment-1-owner-review-packet.md` | H01 still untested by interviews |
+| 2026-11-12 | D-024: Experiment 1 deferred; evidence-led research now. H01/H02 desk reassessment filed. Bars unchanged. No Phase 1. | `docs/product/validation-strategy-update-2026-11-12.md`, `docs/research/desk-research/h01-h02-evidence-reassessment-2026-11-12.md` | H01 still unproven; H02 desk texture stronger |

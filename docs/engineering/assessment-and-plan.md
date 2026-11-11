@@ -4,7 +4,7 @@
 **Owner decision:** 2026-11-07 (D-012–D-014)  
 **Role:** Senior Full-Stack Engineer assessment  
 **Status:** Assessment **accepted** as the current engineering record. Architecture is **provisional** — not final approval to implement.  
-**Phase 1:** **Not approved.** Scaffolding waits until Experiment 1 is completed and reviewed ([validation-plan.md](../product/validation-plan.md), D-014).
+**Phase 1:** **Not approved.** Scaffolding waits for D-014 conditions and separate owner approval ([validation-plan.md](../product/validation-plan.md), D-014). Experiment 1 is deferred under D-024 but remains the literal behavioural unlock path unless the owner accepts a separate proposal ([d014-gate-reinterpretation-proposal.md](./d014-gate-reinterpretation-proposal.md)).
 
 Related product docs: [product-proposal.md](../product/product-proposal.md) · [mvp-scope.md](../product/mvp-scope.md) · [decision-log.md](../product/decision-log.md)
 
@@ -164,20 +164,19 @@ Core tables (names indicative):
 
 ## 6. Implementation roadmap (incremental)
 
-Do **not** rewrite the HTML prototype. Until D-014 is reopened, the only authorized product artifact is `prototype/index.html` plus documentation and Experiment 1.
+Do **not** rewrite the HTML prototype into a production app. Until D-014 is reopened, the only authorized product artifact is `prototype/index.html` plus documentation, evidence-led research, and (later) Experiment 1.
 
-**Background application (not approved):** [discovery-bridge-v0.md](./discovery-bridge-v0.md) — a later plain-language discovery layer (3–5 candidates, how to start, structured fields). It does not authorize a backend. “Obtain the API through DataAtlas” stays out of scope because it conflicts with D-008 and D-010.
+**Background application (not approved):** [discovery-bridge-v0.md](./discovery-bridge-v0.md) — a later plain-language discovery layer (3–5 candidates, how to start, structured fields). It does not authorize a backend. “Obtain the API through KnowTheShape” stays out of scope because it conflicts with D-008 and D-010.
 
-**Hard stop until Experiment 1 is reviewed:** do not initialize Next.js, add PostgreSQL, create migrations, implement a backend, invent providers or verification records, or start MCP.
+**Hard stop (D-014):** do not initialize Next.js, add PostgreSQL, create migrations, implement a backend, invent providers or verification records, or start MCP. Deferred Experiment 1 (D-024) does not lift this stop.
 
-### Phase 0 — Customer validation (current authorized work)
+### Phase 0 — Evidence-led research + deferred Experiment 1 (current authorized work)
 
 - Maintain the static HTML prototype.  
-- Prepare and run Experiment 1 with 8–10 real participants (H01, H02).  
-- Record real requirements, search behaviour, time spent, and difficulties.  
-- Analyse which metadata fields affect provider selection.  
-- Review results with the product owner using the existing thresholds in the validation plan.  
-- **Do not invent interview results.**
+- Conduct evidence-led product research (D-024): desk audits, public signals, alternatives comparison, BYOK/no-proxy feasibility.  
+- Keep Experiment 1 materials ready; run the 8–10 participant study **later** against a usable product experience when the owner resumes it (bars unchanged).  
+- When Experiment 1 runs: record real requirements, search behaviour, time spent, and difficulties; analyse which metadata fields affect selection; review with the owner.  
+- **Do not invent interview results.** **Do not** treat recruitment as the default next action.
 
 ### Phase 1 — Foundation (scaffold only) — **not approved**
 

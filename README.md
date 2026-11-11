@@ -1,8 +1,8 @@
-# DataAtlas — Universal Data Marketplace (concept project)
+# KnowTheShape — Universal Data Marketplace (concept project)
 
 **Status:** discovery proposal + interactive prototype. Not a production service.
 
-DataAtlas is a working name for an API and data-source discovery marketplace, initially prioritising Asia and Southeast Asia while retaining a cross-industry ambition. The first prototype tests the discovery experience, not live API connectivity.
+KnowTheShape is a working name for an API and data-source discovery marketplace, initially prioritising Asia and Southeast Asia while retaining a cross-industry ambition. The first prototype tests the discovery experience, not live API connectivity.
 
 ## Open the prototype
 
@@ -32,6 +32,7 @@ Open `prototype/index.html` in a modern browser. No build step or dependencies a
 - `docs/product/market-segments.md` — S1–S5 needs-based segments (unvalidated sizes).
 - `docs/research/pain-points-docs-auth-2026-11-07.md` — docs/auth pain synthesis for Experiment 1.
 - `docs/research/high-compatibility-solutions-2026-11-07.md` — standards to prefer over a custom schema.
+- `docs/research/online-tool-directory-asia-2026-11-08.md` — public tool feedback and Asia/SEA directory observations (not interviews).
 - `docs/product/product-analytics.md` — analytics deferred; no tracking script.
 - `docs/product/mvp-scope.md` — proposed Verified Catalog v0 milestone.
 - `docs/product/validation-plan.md` — customer experiments and success/failure criteria.
@@ -43,7 +44,17 @@ Open `prototype/index.html` in a modern browser. No build step or dependencies a
 ## Engineering
 
 - `docs/engineering/assessment-and-plan.md` — accepted assessment. Architecture is provisional. Phase 1 is **not** approved until Experiment 1 is reviewed (D-014).
+- `docs/engineering/discovery-bridge-v0.md` — background app plan (plain-language discovery). Not a build approval.
+
+## Current status
+
+Living snapshot: [`docs/product/project-status.md`](docs/product/project-status.md).
+
+- Current stage: **evidence-led product research** (D-024).  
+- Track 01 (HK coverage sample) and Track 02 (paper architecture) are complete.  
+- Experiment 1: **0/10 deferred** (retained for later post-usable-product validation; bars unchanged).  
+- Phase 1 scaffold: **not approved** (D-014).
 
 ## Next step
 
-Run Experiment 1 with the static prototype, using `docs/experiments/experiment-1-kit.md`. Do not scaffold Next.js or PostgreSQL until those results are reviewed and Phase 1 is explicitly approved.
+Continue evidence-led research (H01/H02 reassessment, alternatives, BYOK feasibility). Do **not** treat recruiting 10 participants as the default next action. Preserve Experiment 1 materials for later. Do not scaffold Next.js or PostgreSQL until D-014 conditions and separate owner approval are met.
