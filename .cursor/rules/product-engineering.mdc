@@ -68,6 +68,7 @@ Before starting a task:
 
 During implementation:
 
+- Before creating or changing any user-facing screen, read and follow `frontend-design` and `frontend-ui-engineering` (D-017).
 - Inspect existing code before changing it.
 - Preserve existing working features.
 - Avoid unnecessary rewrites.

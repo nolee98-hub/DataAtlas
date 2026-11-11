@@ -1,16 +1,16 @@
 ---
 name: validation-first
-description: Enforce a validation-first workflow for DataAtlas. Use when build-vs-buy recommends custom implementation, or when the user wants to develop a feature while the project is still in the validation stage. Ensures only interview observation, prototype annotation, or documentation updates — no production development.
+description: Enforce a validation-first workflow for KnowTheShape. Use when build-vs-buy recommends custom implementation, or when the user wants to develop a feature while the project is still in the validation stage. Ensures only interview observation, prototype annotation, or documentation updates — no production development.
 ---
 
-# Validation-First Controlled Execution Skill (DataAtlas)
+# Validation-First Controlled Execution Skill (KnowTheShape)
 
 ## Purpose
 Ensure that no production-level development begins before core assumptions are validated through Experiment 1. All work must stay at the validation, observation, or documentation level.
 
 ## When to Use
 - The `build-vs-buy` skill recommends loading this skill
-- The user wants to develop a feature but DataAtlas is still in the validation-first stage
+- The user wants to develop a feature but KnowTheShape is still in the validation-first stage
 - The agent needs to be reminded of constraints such as “do not scaffold backend” or “no live services”
 
 ## Core Principles

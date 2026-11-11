@@ -1,4 +1,4 @@
-# Start DataAtlas in Cursor / Codex / Claude Code
+# Start KnowTheShape in Cursor / Codex / Claude Code
 
 This repository is at the **proposal + prototype review** stage, not production build stage.
 

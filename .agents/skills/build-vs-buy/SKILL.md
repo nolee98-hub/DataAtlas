@@ -1,12 +1,12 @@
 ---
 name: build-vs-buy
-description: Perform a Build vs Buy analysis for DataAtlas before any new feature or tool work. Use when the user wants to build, create, implement, or integrate something related to API discovery, comparison, metadata, or agent-friendly features. Always check current validation stage and existing decisions first.
+description: Perform a Build vs Buy analysis for KnowTheShape before any new feature or tool work. Use when the user wants to build, create, implement, or integrate something related to API discovery, comparison, metadata, or agent-friendly features. Always check current validation stage and existing decisions first.
 ---
 
-# Build vs Buy Entry Skill (DataAtlas)
+# Build vs Buy Entry Skill (KnowTheShape)
 
 ## Purpose
-Before writing any new code or feature for DataAtlas, determine whether an existing solution already exists and whether the work is allowed under the current validation-first stage. Avoid unnecessary custom development. After analysis, explicitly recommend the next skill to load.
+Before writing any new code or feature for KnowTheShape, determine whether an existing solution already exists and whether the work is allowed under the current validation-first stage. Avoid unnecessary custom development. After analysis, explicitly recommend the next skill to load.
 
 ## When to Use
 Activate this skill when the user:
@@ -14,7 +14,7 @@ Activate this skill when the user:
 - Asks about adding features for API discovery, comparison, Access/Coverage/Freshness fields, documentation evaluation, or agent-friendly discovery
 - Requests any new tool, automation, or integration related to the marketplace
 
-## DataAtlas Context (Always Consider)
+## KnowTheShape Context (Always Consider)
 - **Current stage**: Proposal + interactive HTML prototype. Demand validation (Experiment 1) is the priority. Phase 1 is **not approved**.
 - **Core constraints**:
   - Prefer BYOK; no resale or proxying of third-party APIs (D-008, D-010).
@@ -32,7 +32,7 @@ Activate this skill when the user:
 ### Step 1: Understand the Request
 Extract:
 - Core problem (e.g. “better API comparison”, “auth clarity”, “agent discovery”)
-- How it relates to DataAtlas goals (discovery, comparison, Asia/SEA focus, agent-friendly)
+- How it relates to KnowTheShape goals (discovery, comparison, Asia/SEA focus, agent-friendly)
 - Whether it touches production concerns (backend, real keys, live data)
 
 ### Step 2: Check Stage Gate
@@ -62,7 +62,7 @@ Based on the outcome:
 - **Defer or do not build now** → Explain why (usually “not validated yet” or “requires Phase 1 approval”) and do not load an execution skill.
 
 ## Output Requirements
-1. Short summary of the request + relevant DataAtlas constraints
+1. Short summary of the request + relevant KnowTheShape constraints
 2. Stage-gate check result
 3. Comparison table
 4. Clear recommendation

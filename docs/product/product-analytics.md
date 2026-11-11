@@ -1,4 +1,4 @@
-# Product analytics — DataAtlas
+# Product analytics — KnowTheShape
 
 **Updated:** 2026-11-07  
 **Skill:** product-analytics  
@@ -11,7 +11,7 @@ Set up product analytics so later sessions can see what people did (clicks, stop
 
 ## Stage gate
 
-| Gate from the skill | DataAtlas today |
+| Gate from the skill | KnowTheShape today |
 |---|---|
 | A real landing page exists | No. Only a local sample prototype. |
 | A privacy page can name the tool | No privacy page. |

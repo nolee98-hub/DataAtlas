@@ -1,4 +1,4 @@
-# Competitor analysis — DataAtlas
+# Competitor analysis — KnowTheShape
 
 **Updated:** 2026-11-07  
 **Scope:** Alternatives for discovering and evaluating Asia / Southeast Asia APIs and data sources for developers, AI agent builders, and small SaaS teams.  
@@ -54,7 +54,7 @@
 ### Apify Store
 
 - Ready-made scrapers / Actors marketplace (vendor comparison: [Apify blog](https://blog.apify.com/best-api-marketplaces/), 2025-11-25, read 2026-11-07).  
-- **Differentiation rule:** DataAtlas must stay on licensed APIs and open data with clear rights — not become a scraper store (D-006).
+- **Differentiation rule:** KnowTheShape must stay on licensed APIs and open data with clear rights — not become a scraper store (D-006).
 
 ## Substitutes and doing nothing
 
@@ -95,8 +95,8 @@ These are not a new audit. Details: [owner-context-2026-11-07.md](../research/ow
 ### ApyHub (direct, agent-oriented marketplace)
 
 - **Positioning (vendor site, read 2026-11-07):** curated utility APIs for developers and agents; one subscription and one key; MCP that searches and then **calls** the API ([apyhub.com](https://apyhub.com/), [MCP post](https://apyhub.com/blog/apyhub-mcp-server-native-api-discovery-and-execution-for-ai-agents)).
-- **Why it matters:** it shows agent-ready discovery is already a marketed category (supports treating H07 as worth asking). It does **not** prove demand for DataAtlas.
-- **Do not copy:** ApyHub executes calls and holds the key. DataAtlas stays BYOK and does not proxy or resell (D-008, D-010).
+- **Why it matters:** it shows agent-ready discovery is already a marketed category (supports treating H07 as worth asking). It does **not** prove demand for KnowTheShape.
+- **Do not copy:** ApyHub executes calls and holds the key. KnowTheShape stays BYOK and does not proxy or resell (D-008, D-010).
 - **Counts** such as “1,500+ endpoints” are the vendor’s own wording. Another ApyHub page in the same read used different catalog counts. Do not repeat either number as an audited fact.
 
 ### AWS Marketplace and Azure Marketplace
@@ -107,8 +107,22 @@ Named in the owner note as enterprise procurement substitutes, not the daily dis
 
 The note suggests RapidAPI is hard to trust because the catalog is large, Postman under-plays access/coverage/freshness comparison, Zyla/APILayer are narrower, and Asia-only discovery marketplaces are scarce. **None of those gaps were measured in this pass.** Asia scarcity stays unverified.
 
+## Online directory observations (2026-11-08)
+
+Secondary public-web synthesis only. Full note: [online-tool-directory-asia-2026-11-08.md](../research/online-tool-directory-asia-2026-11-08.md).
+
+| Finding | Kind |
+|---|---|
+| RapidAPI draws repeated public complaints about listing quality, docs, and fees | Reported discussion — not representative |
+| Postman Network is organised for discovery/testing; little evidence it solves Access/coverage/freshness comparison | Weak secondary signal |
+| APIs.io exposes structured fields (e.g. Access Clarity) and SEA coverage notes | Capability observation |
+| New small directories (findapis / Apivault, APIKeyHub marketing) keep appearing with limited visible traction | Hypothesis that discovery pain recurs |
+| English public talk of “Asia API discovery difficulty” is scarce; SEA APIs often look vertical (payments, logistics) | Weakens, does not refute, a broad Asia-discovery thesis until Experiment 1 |
+
 ## Claims not used
 
 - Market size / CAGR for “API marketplace” — no reliable source selected for this pass.  
 - Competitor customer counts, G2 ratings, or funding — omitted unless re-verified for a specific decision.  
-- Any claim that Asia APIs are “missing” from RapidAPI or API.market — **unverified**.
+- Any claim that Asia APIs are “missing” from RapidAPI or API.market — **unverified**.  
+- RapidAPI “25%+” fees or payout timelines as audited facts — only mentioned in public posts; not verified here.  
+- APIKeyHub catalog counts — vendor marketing.

@@ -11,7 +11,7 @@ Developers may not primarily lack APIs. They may struggle to **evaluate** which 
 - Documentation quality (outdated examples, poor navigation, missing error/auth detail)
 - Authentication flows (inconsistent OAuth, token lifecycle, high onboarding friction)
 
-These map to DataAtlas comparison dimensions, especially **Access** and documentation usability. They **strengthen the case for testing** Access clarity in Experiment 1. They do **not** prove H01/H02 and do **not** approve Phase 1.
+These map to KnowTheShape comparison dimensions, especially **Access** and documentation usability. They **strengthen the case for testing** Access clarity in Experiment 1. They do **not** prove H01/H02 and do **not** approve Phase 1.
 
 ## Documentation pains (hypothesis table)
 
@@ -47,4 +47,4 @@ These map to DataAtlas comparison dimensions, especially **Access** and document
 
 - No session counts, abandonment rates, or Asia-specific stats.  
 - Frequency labels (“High”, “Very High”) are synthesis tags, not measured rates.  
-- Meta app-review and similar examples are illustrations, not DataAtlas catalog claims.
+- Meta app-review and similar examples are illustrations, not KnowTheShape catalog claims.

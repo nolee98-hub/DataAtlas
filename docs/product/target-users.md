@@ -1,6 +1,6 @@
-# Target users — DataAtlas
+# Target users — KnowTheShape
 
-**Updated:** 2026-11-07  
+**Updated:** 2026-11-11  
 **Confirmed user set:** D-007 — developers, AI agent builders, and small SaaS teams.  
 **Confirmed market:** D-004 — Asia / Southeast Asia first.  
 **Full segment write-up:** [market-segments.md](./market-segments.md)  
@@ -23,6 +23,8 @@
 | S3 | Small SaaS integration teams | Choose and maintain multiple APIs | Wave 2 | Catalog enough without SLAs? |
 | S4 | API / data providers | Get discovered accurately | Supply (Exp. 2) | Will they maintain listings? (H05) |
 | S5 | Enterprise / research | Provenance and license for procurement | Defer | MVP too thin |
+| S6 | Live-feed operators | Keep a known transport, weather, or map feed running | Do not recruit | 2025 download volume is this job, not discovery |
+| S7 | Civic one-off downloaders | Fetch a public number for personal use | Do not recruit | 2021 survey population. Weak fit for D-007 |
 
 **Market size per segment:** no source found — do not invent.
 

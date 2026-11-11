@@ -1,0 +1,79 @@
+{
+  "version": 2,
+  "skills": {
+    "beachhead-segment": {
+      "source": "phuryn/product-engineering",
+      "sourceType": "github",
+      "skillPath": "product/skills/beachhead-segment/SKILL.md",
+      "computedHash": "811f5a1a47a50460362dd72150e8681305a6654ad62c823cd49d2159b6e5d5e3",
+      "installMode": "copy"
+    },
+    "code-review-and-quality": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/code-review-and-quality/SKILL.md",
+      "computedHash": "e03fe4f99d65c959547e3e5d65229fe56a8cdf19144b747d78ebebcfffb76346"
+    },
+    "competitor-analysis": {
+      "source": "phuryn/product-engineering",
+      "sourceType": "github",
+      "skillPath": "product/skills/competitor-analysis/SKILL.md",
+      "computedHash": "34775d3de2f7dcf1f6b6175450607754e81762173f3122055a9c40105c6f635d",
+      "installMode": "copy"
+    },
+    "growth-loops": {
+      "source": "phuryn/product-engineering",
+      "sourceType": "github",
+      "skillPath": "product/skills/growth-loops/SKILL.md",
+      "computedHash": "65caa67843561121cd12951b9c33a3b0209a17f47345a5a9047751e10e62e9bc",
+      "installMode": "copy"
+    },
+    "idea-refine": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/idea-refine/SKILL.md",
+      "computedHash": "f93acea3b4a197e2fda976bc9b7aa1aafedfd819fe190c7b33e70eaf745820fb"
+    },
+    "market-segments": {
+      "source": "phuryn/product-engineering",
+      "sourceType": "github",
+      "skillPath": "product/skills/market-segments/SKILL.md",
+      "computedHash": "df3886842532ba3e7ea96d5a48622bd7a54a0c9016ef9753db198e7658fe17bb",
+      "installMode": "copy"
+    },
+    "propose": {
+      "source": "phuryn/product-engineering",
+      "sourceType": "github",
+      "skillPath": "product/skills/propose/SKILL.md",
+      "computedHash": "c91405d97c2cbc8f4ef7118faee8789480ca16742e416a490ee602df8ae49361",
+      "installMode": "copy"
+    },
+    "start-here": {
+      "source": "phuryn/product-engineering",
+      "sourceType": "github",
+      "skillPath": "product/skills/start-here/SKILL.md",
+      "computedHash": "fa3db57275715e32bbd16e7c8602c5e1a84e7f366378fa403c53897f68ed978a",
+      "installMode": "copy"
+    },
+    "test-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "computedHash": "60f294cc1ededf0d006811f4be199a415493fc048b6058c5b66193fba114a173"
+    },
+    "value-curve": {
+      "source": "phuryn/product-engineering",
+      "sourceType": "github",
+      "skillPath": "product/skills/value-curve/SKILL.md",
+      "computedHash": "24fe3c73289a8c08df721de65d78c4c4bb5f936a16764e11131d9af129a9d3fd",
+      "installMode": "copy"
+    },
+    "value-proposition": {
+      "source": "phuryn/product-engineering",
+      "sourceType": "github",
+      "skillPath": "product/skills/value-proposition/SKILL.md",
+      "computedHash": "005abb4d20f0b0b63c50a4b904cf195227f9a3710823d81300ffbc21f26ff76e",
+      "installMode": "copy"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# MVP scope — DataAtlas
+# MVP scope — KnowTheShape
 
 **Updated:** 2026-11-07  
 **Status:** Proposed scope for first useful product; **not** an approved production build.  

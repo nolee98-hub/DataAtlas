@@ -15,7 +15,7 @@ Prefer existing standards and tools. Do not start a custom catalog crawler, scor
 | API Commons | OSS | APIs.json-related blocks | Borrow auth / plan / rate-limit **field ideas** | Owner synthesis |
 | Spectral / Vacuum | Library / CLI | OpenAPI | Possible later doc-quality signal | Not run in this pass |
 | rate-my-openapi | Tool | OpenAPI | Reference for score dimensions only | Not run in this pass |
-| public-apis (GitHub) | OSS list | — | Pointer list only | Not a verified DataAtlas catalog |
+| public-apis (GitHub) | OSS list | — | Pointer list only | Not a verified KnowTheShape catalog |
 
 ## Standards to prefer over a custom schema
 

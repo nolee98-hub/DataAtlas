@@ -2,6 +2,8 @@
 
 Read date: 2026-11-07. Use source claims narrowly; vendor marketing is evidence of positioning, not independent proof of usage or customer satisfaction.
 
+**Desk Research First (D-019) sources:** [desk-research/source-register.md](./desk-research/source-register.md) (WS1+). That register does not replace this file.
+
 | Source | Address | Published / updated | Use in proposal | Reliability note |
 |---|---|---|---|---|
 | phuryn/product-engineering README | https://github.com/phuryn/product-engineering | accessed 2026-11-07 | Eight-step product workflow; proposal before plan; prototype-first; owner review and independent checks | Primary skill repository |
@@ -20,6 +22,7 @@ Read date: 2026-11-07. Use source claims narrowly; vendor marketing is evidence 
 | Owner Cursor context note | `docs/research/owner-context-2026-11-07.md` | supplied 2026-11-07 | Status, guardrails, H07, Experiment 1 kit request | Owner input. Gap claims inside it are hypotheses unless a row here cites a page. |
 | ApyHub home | https://apyhub.com/ | accessed 2026-11-07 | Positions as certified utility APIs, one key, MCP-ready | Vendor marketing. Do not reuse unpublished counts as facts. |
 | ApyHub MCP server post | https://apyhub.com/blog/apyhub-mcp-server-native-api-discovery-and-execution-for-ai-agents | accessed 2026-11-07 | Positions MCP as search then execute | Vendor post. Execution model conflicts with BYOK / no-proxy (D-008, D-010). |
+| Online tool / Asia observations | `docs/research/online-tool-directory-asia-2026-11-08.md` | synthesis dated 2026-11-08 | Public feedback leads; directory landscape; weak Asia-discovery thread signal | Secondary web search. Not interviews. Fee % and vendor counts not verified. |
 
 ## Claims to verify before publishing externally
 
