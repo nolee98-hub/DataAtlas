@@ -1,12 +1,12 @@
 # Project status — KnowTheShape
 
-**Reviewed:** 2026-11-12 (D-024 applied)  
+**Reviewed:** 2026-11-12 (propose re-run: Access Evaluation stimulus)  
 **Kind:** Living status snapshot. Does **not** invent demand or approve Phase 1.  
-**Authority:** [decision-log.md](./decision-log.md) · [validation-plan.md](./validation-plan.md) · [validation-strategy-update-2026-11-12.md](./validation-strategy-update-2026-11-12.md)
+**Authority:** [decision-log.md](./decision-log.md) · [validation-plan.md](./validation-plan.md) · [validation-strategy-update-2026-11-12.md](./validation-strategy-update-2026-11-12.md) · [product-proposal.md](./product-proposal.md)
 
 ## One-line state
 
-**Current stage: evidence-led product research.** Experiment 1 is **deferred** (still **0/10**, not completed). Phase 1 engineering gate remains **closed** (D-014).
+**Current stage: evidence-led product research.** Working hypothesis (not a D-row): **B Access-first Evaluation + thin C**, A secondary. Experiment 1 **deferred** (**0/10**). Phase 1 gate **closed** (D-014).
 
 ## Three layers (keep separate)
 
@@ -39,15 +39,16 @@
 
 See [h01-h02-evidence-reassessment-2026-11-12.md](../research/desk-research/h01-h02-evidence-reassessment-2026-11-12.md).
 
-- **H01 Asia discovery demand:** unproven  
-- **H02 evaluation/access friction:** stronger desk texture; not behavioural product proof  
+- **H01 Asia discovery demand:** unproven (same-task discovery easy for two HK official classes)  
+- **H02 evaluation/access friction:** stronger hands-on texture; not behavioural product proof  
+- Working hypothesis B + thin C / A secondary — owner preference only until a D-row  
 - Desk research ≠ validated demand  
 
 ## Highest-priority next work (no recruitment)
 
-1. Continue evidence-led research: alternatives vs Google / LLM / official docs / directories; deepen differentiation claim.  
-2. Keep Experiment 1 kit frozen for later.  
-3. Do **not** start Phase 1.  
+1. Owner preview of Access Evaluation stimulus (`prototype/index.html`) and updated proposal recommendation (B + thin C, A secondary — working hypothesis only).  
+2. Continue evidence-led research only as needed; Experiment 1 kit frozen until owner resumes.  
+3. Do **not** start Phase 1. Do **not** recruit. Do **not** promote B/C into a D-row without approval.  
 4. Do **not** treat D-024 as permission to scaffold.
 
 ## Owner approvals still open

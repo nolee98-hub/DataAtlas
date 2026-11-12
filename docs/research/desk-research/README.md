@@ -56,8 +56,10 @@
 | HK / GBA market evidence | [hk-gba-market-evidence.md](./hk-gba-market-evidence.md) | Secondary only |
 | Coverage sample (40) | [../hong-kong/coverage-sample-results.md](../hong-kong/coverage-sample-results.md) | Track 01 supply |
 | Integration paper | [../hong-kong/integration-architecture-paper.md](../hong-kong/integration-architecture-paper.md) | Track 02 paper |
-| Alternatives / competitor tasks | [competitor-benchmark.md](./competitor-benchmark.md) | Desk + 2026-11-12 same-task rows; not Experiment 1 |
+| Alternatives / competitor tasks | [competitor-benchmark.md](./competitor-benchmark.md) | Desk + traffic and C&SD same-task rows (2026-11-12); not Experiment 1 |
 | **Same-task differentiation report** | [product-differentiation-validation-2026-11-12.md](./product-differentiation-validation-2026-11-12.md) | HK traffic-speed benchmark; Narrow recommendation |
+| **Same-task C&SD contrast** | [product-differentiation-validation-csd-2026-11-12.md](./product-differentiation-validation-csd-2026-11-12.md) | Frozen sample ST-02; discovery also easy; Narrow holds |
+| **Access evaluation feasibility** | [access-evaluation-feasibility-2026-11-12.md](./access-evaluation-feasibility-2026-11-12.md) | Six cases (HK/JP/SG); B+thin C technical support; no Phase 1 |
 | WS3 Asia/SEA Supply Audit | [asia-sea-supply-audit.md](./asia-sea-supply-audit.md) | Not started — optional later |
 | WS4 Hypothesis matrix | [hypothesis-evidence-matrix.md](./hypothesis-evidence-matrix.md) | Interim; updated after same-task pass |
 
@@ -68,7 +70,7 @@ Sources: [source-register.md](./source-register.md)
 1. ~~WS1 first pass~~  
 2. ~~WS1 Gap Closure~~  
 3. ~~H01/H02 desk reassessment~~  
-4. ~~Alternatives same-task pass (HK traffic speed)~~ — optional second class (non-transport) still open.  
+4. ~~Alternatives same-task pass (HK traffic speed)~~ ~~optional second class (C&SD ST-02)~~ ~~access evaluation feasibility (six cases)~~. Filed 2026-11-12. Stop further expansion under that assignment.  
 5. Experiment 1 later, when a usable product experience exists and the owner resumes it.  
 6. Phase 1 only under D-014 + separate approvals.
 

@@ -1,9 +1,9 @@
 # Product proposal — KnowTheShape (working name)
 
-**Updated:** 2026-11-12  
-**Status:** Direction confirmed (D-001–D-011). Priority exploration hypothesis: **Regional API Discovery / Asia–SEA** (D-020) — strategy choice, **not** validated demand. Ecosystem research frame (D-021) does not replace D-020 or prove H01. **Initial exploration market: Hong Kong** (D-022); Asia vision unchanged. Research frame (D-023) plus **D-024:** current stage is evidence-led research; Experiment 1 retained but **deferred** (0/10, not completed). Engineering provisional (D-012–D-013). Phase 1 **not** approved (D-014). Desk Research First (D-019). Machine-readable / agent-friendly shape required, depth undecided (D-015). Full proposal **not accepted**.  
-**Prototype:** [`prototype/index.html`](../../prototype/index.html) (sample data only)  
-**Related:** [competitor-analysis.md](./competitor-analysis.md) · [target-users.md](./target-users.md) · [mvp-scope.md](./mvp-scope.md) · [validation-plan.md](./validation-plan.md) · [decision-log.md](./decision-log.md)
+**Updated:** 2026-11-12 (propose re-run: Access Evaluation evidence)  
+**Status:** Direction confirmed (D-001–D-011). Priority exploration hypothesis: **Regional API Discovery / Asia–SEA** (D-020) — strategy choice, **not** validated demand. **Working product hypothesis (not an owner decision):** primary **B Access-first Evaluation**, supporting **thin C Connection Guidance**, secondary **A General Directory**. Ecosystem research frame (D-021) does not replace D-020 or prove H01. **Initial exploration market: Hong Kong** (D-022); Asia vision unchanged. **D-024:** evidence-led research now; Experiment 1 **deferred** (0/10). Phase 1 **not** approved (D-014). Full proposal **not accepted**.  
+**Prototype:** [`prototype/index.html`](../../prototype/index.html) (sample data only; Access Evaluation fields visible)  
+**Related:** [competitor-analysis.md](./competitor-analysis.md) · [target-users.md](./target-users.md) · [mvp-scope.md](./mvp-scope.md) · [validation-plan.md](./validation-plan.md) · [decision-log.md](./decision-log.md) · [../research/desk-research/access-evaluation-feasibility-2026-11-12.md](../research/desk-research/access-evaluation-feasibility-2026-11-12.md)
 
 ## What was shared / already exists
 
@@ -47,8 +47,8 @@ Do not silently change these. Full table: [decision-log.md](./decision-log.md).
 
 | ID | Hypothesis | Status | Rests on |
 |---|---|---|---|
-| H01 | Builders repeatedly lose meaningful time finding and evaluating Asian data APIs; a structured catalog improves task completion versus Google / GitHub / official docs. | Untested | Owner direction + competitor substitutes; **no user interviews yet** |
-| H02 | Structured access, licensing, and freshness metadata materially changes shortlist decisions. | Untested | Differentiation hypothesis |
+| H01 | Builders repeatedly lose meaningful time finding and evaluating Asian data APIs; a structured catalog improves task completion versus Google / GitHub / official docs. | Untested (desk: discovery-missing weakened for two HK official classes) | Owner direction + substitutes; same-task discovery was easy via Google + portals; **no user interviews** |
+| H02 | Structured access, licensing, and freshness metadata materially changes shortlist decisions. | Untested behaviourally; stronger hands-on texture | Access-evaluation feasibility 2026-11-12; traffic/C&SD same-task GETs |
 | H03 | Natural-language search improves discovery over filters / keywords alone. | Untested | Prototype UX assumption |
 | H04 | Developers will return to a free regional catalog. | Untested | Growth loop hypothesis |
 | H05 | Providers will submit or claim listings for free distribution. | Untested | Supply-side assumption |
@@ -82,27 +82,29 @@ R-008 was accepted on 2026-11-08 (D-018). The `product` skills are installed in 
 
 ## Recommendation
 
-**Build a discovery-first Asia / Southeast Asia API and data-source catalog.** Help a developer or AI agent answer five questions before integration:
+**Current recommendation (rewritten 2026-11-12):** Ship the validation stimulus and later first version as **Access-first Evaluation (B)** with **thin Connection Guidance (C)**. Keep a catalog shell only as far as it supports shortlisting. Do **not** compete primarily as a general Asia API directory (A).
 
-1. Does a relevant source exist?
-2. What data and geographic coverage does it provide?
-3. What access method and credentials are required?
-4. What does it cost, and what usage / licensing restrictions apply?
-5. How recently were the source, documentation, and schema verified?
+Help a developer answer, before writing a connector:
 
-Do **not** begin as a reseller, proxy gateway, raw-data warehouse, or universal connector runtime. Prove catalog usefulness first; then add progressive MCP discovery and BYOK handoff.
+1. What access method and required parameters apply?
+2. Did a documented request succeed at the application layer (not only HTTP 200)?
+3. Does the declared format match the body?
+4. What coverage and freshness evidence exists from a dated check?
+5. What is the minimum BYOK start path to the original publisher?
 
-**Positioning draft:** Find the right data source before you write the integration.
+Do **not** begin as a reseller, proxy, warehouse, or key custody service. Do not promote B/C into an owner decision without approval. Do not open Phase 1 (D-014). Experiment 1 remains deferred at 0/10 until a usable stimulus exists and the owner resumes it.
 
-**Product promise (hypothesis):** KnowTheShape helps builders discover and evaluate Asian APIs and datasets in one place, so they spend less time searching scattered documentation and less time discovering access and quality constraints after implementation starts.
+**Positioning draft:** Evaluate whether a source is usable before you connect.
+
+**Product promise (hypothesis):** KnowTheShape shows Access Evaluation evidence and thin connection steps so builders spend less time on false-start integrations after they already found a publisher page.
 
 ## Discovery evaluation (2026-11-07)
 
 ### 1. Is positioning differentiated enough?
 
-**Partially.** Competing on catalog count loses to RapidAPI, API.market, Postman, Zyla, and indexes such as APIs.io. Differentiation that is **plausible and consistent with D-006–D-011** is *decision-ready discovery*: region/coverage clarity, access and license clarity, dated verification evidence, comparable source profiles, progressive MCP, BYOK handoff.
+**Partially, and narrowed.** Competing on catalog count loses to RapidAPI, Postman, and APIs.io. 2026-11-12 same-task passes showed Google + official portals already find HK traffic and C&SD sources quickly. Differentiation that remains **plausible** is Access Evaluation: HTTP ≠ application success, format integrity, required params, freshness evidence, thin BYOK guidance — not “we list Asia.”
 
-**Risk:** APIs.io already indexes Southeast Asia providers/APIs by region (self-reported counts on its region page; treat as positioning, not audited coverage). Differentiation must be **quality of evaluation metadata and verification evidence**, not “we list Asia.”
+**Risk:** Without Experiment 1, builders may still ignore structured fields and retry Google/LLM.
 
 ### 2. Is the first customer segment appropriate?
 
@@ -114,17 +116,17 @@ Do **not** begin as a reseller, proxy gateway, raw-data warehouse, or universal 
 
 ### 4. Does the current prototype demonstrate main user value?
 
-**Yes for the discovery interaction; no for trust or real coverage.**
+**Yes for Access Evaluation interaction on illustrative records; no for real verification or demand.**
 
-| Works in prototype | Does not work / not demonstrated |
+| Works in prototype (after 2026-11-12 re-run) | Does not work / not demonstrated |
 |---|---|
-| Search, filters, sort on 6 sample listings | Real providers or verified endpoints |
-| Source profile: access, coverage, freshness, format | License depth, last-checked evidence, schema viewer |
-| Sample “verified” vs unverified labels | Actual verification workflow |
-| Simulated endpoint copy + connect toast | BYOK connection, live calls, MCP |
-| Submit-source modal (local only) | Persistence, review queue, provider claim |
+| Search, filters, sort on sample listings | Real publishers or live GETs from the page |
+| Cards and drawer show Access Evaluation fields (params, app success, format, freshness evidence) | Actual re-probe workflow or evidence ledger DB |
+| Thin Connection Guidance steps (copy local command pattern; no key custody) | Real BYOK success confirmation back to KnowTheShape |
+| Sample labels on every record | Experiment 1 behavioural proof |
+| Submit-source modal (local only) | Persistence, MCP, Phase 1 stack |
 
-Stack: single static HTML file, inline CSS, vanilla JS; no build step, backend, auth, or deps. Functional as a **concept preview**.
+Stack: single static HTML file. Still a **validation stimulus**, not a production catalog.
 
 ### 5. What must be validated before major development?
 
@@ -141,9 +143,13 @@ Validate **H01 and H02** with real-task sessions before production infrastructur
 | E5 | Guideflow lists RapidAPI, API.market, Postman, Zyla and others as API marketplaces (editorial). | Observed (third-party) | https://www.guideflow.com/blog/api-marketplaces , 2026-11-07 |
 | E6 | APIs.io Southeast Asia page states 307 providers / 543 indexed APIs for that region (self-reported). | Observed positioning | https://apis.io/regions/southeast-asia/ , 2026-11-07 |
 | E7 | MCP client best practices recommend progressive tool discovery (search, then load schema). | Observed (protocol docs) | https://modelcontextprotocol.io/docs/develop/clients , 2026-11-07 |
-| E8 | Prototype implements search/filter/detail/submit on six sample records and labels demo metrics. | Observed (repo) | `prototype/index.html`, 2026-11-07 |
+| E8 | Prototype implements search/filter/detail/submit on sample records, demo metrics, and (as of 2026-11-12) Access Evaluation fields on illustrative cards/drawer. | Observed (repo) | `prototype/index.html`, 2026-11-12 |
 | E9 | Asia builders will prefer this catalog over Google + RapidAPI. | Unsupported assumption | — |
 | E10 | Weekly Successful API Connections is the right north-star. | Agent recommendation (R-005) | — |
+| E11 | For HK road traffic speed and C&SD ST-02, Google + official portals found usable publisher URLs in minutes. | Observed (researcher same-task) | `docs/research/desk-research/product-differentiation-validation-2026-11-12.md`, `…-csd-2026-11-12.md`, 2026-11-12 |
+| E12 | Recurring access failures: HTTP 200 with app-level fail; declared CSV/Excel returning HTML; required params; auth STATUS 100; default page ≪ total. | Observed (GET) | `docs/research/desk-research/access-evaluation-feasibility-2026-11-12.md`, 2026-11-12 |
+| E13 | Technical feasibility of B + thin C: supported; differentiation and operations: partially supported; demand: unproven. | Agent inference from E11–E12 | Feasibility report, 2026-11-12 |
+| E14 | Owner wants to keep B primary, thin C supporting, A secondary for now. | Owner preference | Owner chat, 2026-11-12 — **not** a formal D-row |
 
 Market size, share, funding, and unaudited customer counts: **no source used; none invented.**
 
@@ -161,29 +167,30 @@ Substitutes: Google, GitHub Awesome lists, official open-data portals, manual co
 |---|---|---|---|
 | Find a data source for my feature | Discover + search | Which sources match my need? | Search sources |
 | Narrow by region / category / access | Filters | Which constraints matter? | Apply filters |
-| Decide if I can integrate this | Source profile drawer | Can I access it, and is it fresh enough? | Open profile / copy sample endpoint |
+| Decide if this source is usable | Source profile · Access Evaluation | Did a documented request succeed, and what must I pass? | Open profile / read eval fields |
+| Start a BYOK first call | Connection Guidance (thin) | What is the minimum local command? | Copy sample steps (no key to KnowTheShape) |
 | Suggest a missing source | Submit modal | Can I contribute a candidate? | Preview submission |
 
 ## Owner preview flows
 
-1. Search “weather Thailand” → sample climate listing appears; open profile → see access/coverage (sample).  
-2. Toggle “Verified only” → unverified commercial samples drop out.  
-3. Open “Company Registry Lookup” → notice unverified + commercial access.  
-4. Submit a source → toast confirms nothing was uploaded.  
-5. Click Collections → toast that it is not in this preview.
+1. Search “Hong Kong transport arrivals” → open **Arrival and Departure Board Feed** → Access Evaluation shows required params + HTTP 200 app-fail pattern (illustrative).  
+2. Open **District Statistics Snapshot** → see format/parameter evaluation labels and thin Connection Guidance.  
+3. Open **Regional Population Statistics** → see auth/`appId`-style guidance (illustrative Japan pattern).  
+4. Search “Singapore” → open metro feed → pagination / partial-result note on the eval strip.  
+5. Submit a source → toast confirms nothing was uploaded. No Phase 1, no live calls.
 
 ## Feasibility note
 
-A discovery catalog with manual verification and BYOK links is feasible without proxy rights. Progressive MCP matches published MCP client guidance (E7). Feasibility does **not** prove demand (H01).
+Access Evaluation fields are technically feasible from documented GETs without proxying or key custody (E12–E13). A discovery shell with BYOK links remains feasible without reseller rights. Progressive MCP matches published client guidance (E7). Feasibility does **not** prove demand (H01) or that evaluation fields change shortlists (H02 behaviour still open).
 
 ## Open decisions for the owner
 
-Each with agent recommendation:
+Each with agent recommendation. Picks here do **not** auto-write D-rows.
 
-1. **Accept this proposal direction for customer testing?** Recommendation: **Yes**, with Experiment 1 before any production plan.  
-2. **Narrow first acquisition to R-004?** Recommendation: **Yes** for recruiting; keep D-007 as the stated user set.  
-3. **First catalog: multi-category Asia/SEA vs one country/category?** Recommendation: start with **2–3 categories × a few countries** with real verified records, not all Asia at once.  
-4. **Is MCP required in the first shipped milestone?** Recommendation: **No** — catalog + verification first; MCP after schema is stable (aligns with D-009 timing).  
+1. **Keep B + thin C as the working hypothesis (A secondary) without promoting to a formal decision yet?** Recommendation: **Yes.** Evidence supports technical direction; H02 behaviour is still open.  
+2. **When to resume Experiment 1?** Recommendation: **After** this Access Evaluation stimulus is accepted as “usable enough,” and only when the owner chooses to recruit (D-024).  
+3. **Narrow first acquisition to R-004?** Recommendation: **Yes** for later recruiting; keep D-007 unchanged.  
+4. **Is MCP required before Experiment 1?** Recommendation: **No.**  
 5. **Accept R-005 as working north-star?** Recommendation: **Yes as candidate**, revisit after Experiment 1.
 
 ## Observation log
@@ -202,3 +209,5 @@ Each with agent recommendation:
 | 2026-11-11 | Next-stage frame filed (D-023): coverage sample, paper integration, Experiment 1 still 0/10. No build. | `docs/research/next-stage-research-framework.md` | H01 still untested by interviews |
 | 2026-11-11 | Coverage sample n=40 rates filed; integration paper filed; Experiment 1 recruitment opened; sessions still 0/10. No Phase 1. | `docs/research/hong-kong/coverage-sample-results.md`, `integration-architecture-paper.md`, `docs/experiments/experiment-1-owner-review-packet.md` | H01 still untested by interviews |
 | 2026-11-12 | D-024: Experiment 1 deferred; evidence-led research now. H01/H02 desk reassessment filed. Bars unchanged. No Phase 1. | `docs/product/validation-strategy-update-2026-11-12.md`, `docs/research/desk-research/h01-h02-evidence-reassessment-2026-11-12.md` | H01 still unproven; H02 desk texture stronger |
+| 2026-11-12 | Same-task alternatives (HK traffic; C&SD ST-02) + six-case access-evaluation feasibility. Narrow to B + thin C. | `docs/research/desk-research/product-differentiation-validation-*.md`, `access-evaluation-feasibility-2026-11-12.md` | H01 discovery-missing weakened for tested classes; H02 texture stronger; behaviour still untested |
+| 2026-11-12 | Propose re-run: recommendation rewritten to B + thin C; prototype Access Evaluation fields added (illustrative). No D-row change. No Phase 1. | This file; `prototype/index.html` | H01–H07 still untested by interviews; Experiment 1 still 0/10 deferred |
