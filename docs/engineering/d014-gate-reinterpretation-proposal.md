@@ -1,8 +1,8 @@
 # Proposal — D-014 gate reinterpretation (not approved)
 
 **Filed:** 2026-11-12  
-**Status:** **Proposal only.** Does not change D-014. Does not authorise scaffolding.  
-**Context:** D-024 defers Experiment 1 timing but keeps Phase 1 closed.
+**Status:** **Superseded by owner approval.** Path B (scaffold without Experiment 1) was accepted in [phase1-approval-2026-11-12.md](../product/phase1-approval-2026-11-12.md); D-014 amended the same day. This file remains the historical proposal.  
+**Context:** D-024 deferred Experiment 1 timing; owner later authorized Phase 1 under residual-risk acceptance.
 
 ## Why this proposal exists
 

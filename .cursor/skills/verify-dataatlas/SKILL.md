@@ -27,7 +27,7 @@ Teardown is `stop` in Cleanup. Do not start a second `launch` while `run/state.j
 python .cursor/skills/verify-dataatlas/scripts/verify_server.py doctor
 ```
 
-Pass means HTTP 200 from this run's URL and the body contains `Find the data your product needs.`, `id="query"`, and `id="search"`. Fail the run if doctor fails. Do not point the browser at another port.
+Pass means HTTP 200 from this run's URL and the body contains `Concept preview · sample data`, `id="query"`, and `id="search"`. Fail the run if doctor fails. Do not point the browser at another port.
 
 ## Drive
 

@@ -102,19 +102,19 @@ Do not repeatedly ask the owner for outreach contacts unless the owner explicitl
 
 ## 4. Current Project State — Critical
 
-The current project is a gated research and validation system, not a production software platform.
+The current project is in **Phase 1 MVP engineering** (amended D-014, 2026-11-12). Approval record: `docs/product/phase1-approval-2026-11-12.md`.
 
-The only executable product component is the static prototype:
+Primary executable surface:
+
+`web/` (Next.js App Router, D-013 stack)
+
+Reference stimulus (keep, do not delete):
 
 `prototype/index.html`
 
-It is served using:
+MVP direction: **B Access-first Evaluation** (primary), **thin C Connection Guidance**, **A General Directory** (secondary).
 
-`.cursor/skills/verify-dataatlas/scripts/verify_server.py`
-
-The repository does not currently contain an approved production runtime, database, account system, MCP runtime or scoring engine.
-
-The formal judgment layer consists of project documents and owner review.
+Still **not** in this approval: accounts, payments, MCP runtime, proxy, credential custody, invented verification. Experiment 1 remains **0/10 deferred** and is not demand proof. The formal judgment layer still includes project documents and owner review.
 
 ### Three research tracks
 
@@ -167,16 +167,11 @@ Do not incorrectly classify every failed Success bar as Does not support.
 
 ### Engineering gate
 
-D-014 prohibits premature Phase 1 scaffolding.
+**D-014 amended 2026-11-12:** Phase 1 scaffolding and applicable MVP implementation are **approved** without waiting for Experiment 1. Constraints in the approval record remain binding (BYOK, no proxy, no accounts/MCP/payments, no invented verification).
 
-Even if Experiment 1 succeeds:
+Further Level 3 approvals are still required before accounts, MCP runtime, payments, proxy, or Experiment 1 bar changes.
 
-1. Owner review is required.
-2. Success may authorise Phase 1 specifications.
-3. Specifications must be completed.
-4. Separate owner approval is required before scaffolding.
-
-Never interpret research success as automatic development authorisation.
+Never interpret engineering progress as proof of H01/H02 or commercial demand.
 
 ## 5. Product Hypotheses and Strategic Direction
 
@@ -289,8 +284,8 @@ Explicit approval is required before:
 
 - Changing any confirmed owner decision.
 - Promoting a recommendation into a formal decision.
-- Changing D-014 or bypassing an engineering gate.
-- Starting Phase 1 scaffolding or production development.
+- Changing D-014 or expanding past the Phase 1 approval (accounts, MCP, payments, proxy).
+- Starting capabilities explicitly excluded from the current Phase 1 approval.
 - Changing BYOK, No Proxy or credential-custody principles.
 - Changing formal Experiment 1 thresholds.
 - Changing the approved research scope.

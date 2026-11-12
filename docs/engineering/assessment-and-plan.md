@@ -3,8 +3,8 @@
 **Date:** 2026-11-07  
 **Owner decision:** 2026-11-07 (D-012–D-014)  
 **Role:** Senior Full-Stack Engineer assessment  
-**Status:** Assessment **accepted** as the current engineering record. Architecture is **provisional** — not final approval to implement.  
-**Phase 1:** **Not approved.** Scaffolding waits for D-014 conditions and separate owner approval ([validation-plan.md](../product/validation-plan.md), D-014). Experiment 1 is deferred under D-024 but remains the literal behavioural unlock path unless the owner accepts a separate proposal ([d014-gate-reinterpretation-proposal.md](./d014-gate-reinterpretation-proposal.md)).
+**Status:** Assessment **accepted** as the current engineering record. Architecture remains the D-013 direction.  
+**Phase 1:** **Approved 2026-11-12** — see [phase1-approval-2026-11-12.md](../product/phase1-approval-2026-11-12.md) and amended D-014. MVP direction: B + thin C, A secondary. Experiment 1 remains deferred (D-024); not a demand gate for this scaffold. Accounts, MCP, payments, and proxy stay out of the current approval.
 
 Related product docs: [product-proposal.md](../product/product-proposal.md) · [mvp-scope.md](../product/mvp-scope.md) · [decision-log.md](../product/decision-log.md)
 
@@ -164,42 +164,33 @@ Core tables (names indicative):
 
 ## 6. Implementation roadmap (incremental)
 
-Do **not** rewrite the HTML prototype into a production app. Until D-014 is reopened, the only authorized product artifact is `prototype/index.html` plus documentation, evidence-led research, and (later) Experiment 1.
+Keep `prototype/index.html` as the reference stimulus. The authorized build surface is now the Phase 1 Next.js app. “Obtain the API through KnowTheShape” stays out of scope (D-008, D-010).
 
-**Background application (not approved):** [discovery-bridge-v0.md](./discovery-bridge-v0.md) — a later plain-language discovery layer (3–5 candidates, how to start, structured fields). It does not authorize a backend. “Obtain the API through KnowTheShape” stays out of scope because it conflicts with D-008 and D-010.
+**Background shape:** [discovery-bridge-v0.md](./discovery-bridge-v0.md) — carry Discovery Bridge behaviour into the app; no proxy.
 
-**Hard stop (D-014):** do not initialize Next.js, add PostgreSQL, create migrations, implement a backend, invent providers or verification records, or start MCP. Deferred Experiment 1 (D-024) does not lift this stop.
+### Phase 0 — Evidence-led research + deferred Experiment 1 (complete as a gate; Experiment 1 still deferred)
 
-### Phase 0 — Evidence-led research + deferred Experiment 1 (current authorized work)
+- Static prototype and desk research remain on record.  
+- Experiment 1 materials stay ready; **0/10 deferred** until the owner resumes (bars unchanged).  
+- **Do not invent interview results.** **Do not** auto-recruit.
 
-- Maintain the static HTML prototype.  
-- Conduct evidence-led product research (D-024): desk audits, public signals, alternatives comparison, BYOK/no-proxy feasibility.  
-- Keep Experiment 1 materials ready; run the 8–10 participant study **later** against a usable product experience when the owner resumes it (bars unchanged).  
-- When Experiment 1 runs: record real requirements, search behaviour, time spent, and difficulties; analyse which metadata fields affect selection; review with the owner.  
-- **Do not invent interview results.** **Do not** treat recruitment as the default next action.
+### Phase 1 — Foundation (scaffold) — **approved 2026-11-12**
 
-### Phase 1 — Foundation (scaffold only) — **not approved**
-
-Blocked by D-014. Reopen only after Experiment 1 review:
-
-- If the existing success threshold is met (evidence supports H01 and H02), prepare Phase 1 implementation specifications for a later explicit approval.  
-- If results are mixed (between the success bar and the revisit bar), refine the segment or problem and consider another validation experiment.  
-- If the revisit bar is hit (evidence does not support the problem), revisit positioning before any engineering investment.
-
-Intended contents **if Phase 1 is later approved** (not authorized now):
-
-- Next.js + TypeScript + ESLint + Vitest.  
-- PostgreSQL + migrations for core tables.  
+- Next.js + TypeScript + ESLint + Vitest (+ Playwright).  
+- PostgreSQL + Drizzle migrations for core tables including Access Evaluation fields.  
 - Env example (`.env.example`) with no secrets.  
 - CI: install, typecheck, unit tests.  
-- **Acceptance:** empty catalog app boots locally against Postgres.
+- **Acceptance:** catalog app boots locally against Postgres (or documented local Postgres via Compose).  
+- **Out:** accounts, MCP, payments, proxy, invented verification.
 
-### Phase 2 — Catalog API + seed discipline
+### Phase 2 — Catalog API + seed discipline — **Increment 2 done; Increment 3 done 2026-11-13**
 
-- CRUD/read APIs for published sources (public read; admin write).  
-- Seed path that **rejects** inventing real providers; local `sample` seeds clearly flagged.  
-- Search + filter endpoints.  
-- **Acceptance:** API returns typed source profiles; sample vs unverified vs verified distinguished.
+- DB-backed catalog reads via repository (PGlite default; Postgres when `DATABASE_URL` set).  
+- Seed path for labelled `sample` rows only; no invented verification.  
+- Discover/detail pages read from DB; Playwright smoke covers search → Access Evaluation.  
+- **Increment 3:** evaluation contract (`ae-1.0.0`), `evaluation_runs` evidence, compare runs, explainability panel.  
+- Still deferred: admin write API, OpenAPI import UI, live publisher probes from KnowTheShape servers.  
+- **Acceptance (met for Increment 2–3):** typed profiles from DB; sample labels preserved; evaluation evidence explainable; E2E green.
 
 ### Phase 3 — Web MVP parity
 

@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: knowtheshape-postgres
+    environment:
+      POSTGRES_USER: knowtheshape
+      POSTGRES_PASSWORD: knowtheshape
+      POSTGRES_DB: knowtheshape
+    ports:
+      - "5432:5432"
+    volumes:
+      - knowtheshape_pg:/var/lib/postgresql/data
+
+volumes:
+  knowtheshape_pg:

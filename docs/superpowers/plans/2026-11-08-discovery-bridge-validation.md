@@ -31,7 +31,7 @@
 - Consumes: existing bars and the Discovery Bridge watch list
 - Produces: a one-page run-of-show a facilitator can follow without opening the rest of the docs
 
-- [ ] **Step 1: Write the sheet**
+- [x] **Step 1: Write the sheet**
 
 Include, in this order:
 
@@ -43,11 +43,11 @@ Include, in this order:
 6. Score row: recent problem, shortlist under 5 minutes, used access/coverage/freshness, asked for a second search.
 7. Stop line: do not fill scores from memory of public web posts.
 
-- [ ] **Step 2: Check the sheet**
+- [x] **Step 2: Check the sheet**
 
 Confirm the four numeric bars match `docs/product/validation-plan.md` exactly. Confirm the sheet does not add a fifth numeric bar.
 
-- [ ] **Step 3: Do not commit unless the owner asks**
+- [x] **Step 3: Do not commit unless the owner asks**
 
 ### Task 2: Blank session log
 
@@ -59,15 +59,15 @@ Confirm the four numeric bars match `docs/product/validation-plan.md` exactly. C
 - Consumes: the record template in `docs/experiments/experiment-1-kit.md`
 - Produces: a place to paste real sessions later, starting empty
 
-- [ ] **Step 1: Write the README**
+- [x] **Step 1: Write the README**
 
 State: 0 sessions recorded. Paste one block per person from the kit. Do not invent rows. Link the facilitator sheet and the validation plan.
 
-- [ ] **Step 2: Check emptiness**
+- [x] **Step 2: Check emptiness**
 
 The README must not contain a fake participant, time, or yes/no result.
 
-- [ ] **Step 3: Do not commit unless the owner asks**
+- [x] **Step 3: Do not commit unless the owner asks**
 
 ### Task 3: Owner review checkpoint
 

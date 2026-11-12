@@ -18,7 +18,7 @@ REPO = SKILL_DIR.parents[2]
 PROTOTYPE = REPO / "prototype"
 RUN_DIR = SKILL_DIR / "run"
 STATE = RUN_DIR / "state.json"
-READY_TEXT = "Find the data your product needs."
+READY_TEXT = "Concept preview · sample data"
 
 
 def free_port() -> int:

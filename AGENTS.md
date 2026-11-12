@@ -13,7 +13,7 @@ Read these files before changing product behaviour:
 - `docs/experiments/experiment-1-kit.md` — interview script and blank score sheet. Preserved for later; 0/10 deferred.
 - `docs/research/owner-context-2026-11-07.md` — owner context note and what was filed from it.
 
-Current stage: **evidence-led product research** (D-024). Static prototype remains the only executable product surface (D-016). Experiment 1 is **retained but deferred** to post-usable-prototype validation (still **0/10**, not completed) — not the current operational blocker; do not push recruitment unless the owner resumes it. Desk Research (D-019): WS1 + Asia Gap Closure filed; H01/H02 reassessment in `docs/research/desk-research/h01-h02-evidence-reassessment-2026-11-12.md`. Direction A Regional API Discovery is the priority exploration hypothesis (D-020), not validated demand. Ecosystem frame (D-021) does not replace D-020 or prove H01. Hong Kong is the initial exploration market (D-022). Three-track frame (D-023) with Track 03 timing clarified by D-024. Living status: `docs/product/project-status.md`. R-009 remains a recommendation only — do not renumber it as H07. Product direction confirmed (D-001–D-011). Engineering provisional (D-012–D-013). Phase 1 stack not approved (D-014); deferred Experiment 1 does not open scaffolding.
+Current stage: **Phase 1 MVP engineering** (amended D-014, 2026-11-12). Approval record: `docs/product/phase1-approval-2026-11-12.md`. MVP direction: **B Access-first Evaluation** (primary), **thin C Connection Guidance**, **A General Directory** (secondary). Build surface: `web/` Next.js app (D-013 stack). Keep `prototype/index.html` as reference. Experiment 1 remains **0/10 deferred** (D-024) — do not recruit unless the owner resumes it; do not treat engineering as demand proof. H01/H02 stay at existing evidence status. Living status: `docs/product/project-status.md`. Out of current approval: accounts, payments, MCP runtime, proxy, invented verification. Hong Kong remains the initial exploration market (D-022). R-009 remains a recommendation only.
 
 ## Product guardrails
 
@@ -29,11 +29,10 @@ Current stage: **evidence-led product research** (D-024). Static prototype remai
 
 ## Workflow
 
-- Autonomous operator: `.cursor/rules/knowtheshape-autonomous-agent.mdc` (always apply). Understand → Diagnose → Decide → Plan → Execute → Verify → Record → Report. Level 3 owner approval still required for decision changes, Phase 1 scaffolding, and Experiment 1 bar changes.
-- When the user requests a new feature or implementation, read `.agents/skills/build-vs-buy/SKILL.md` and follow it before writing code. If it names `validation-first`, read `.agents/skills/validation-first/SKILL.md` next.
-- Discovery Bridge v0 (`.cursor/rules/discovery-bridge-v0.mdc`, D-016): a validation-style static prototype comes before technical verification. Do not start the Phase 1 stack. Prototype edits stay inside plain-language input, 3–5 illustrative candidates, and local session notes.
-- Frontend (D-017, `.cursor/rules/frontend-skills.mdc`): before creating or changing any user-facing screen, read and follow `.agents/skills/frontend-design/SKILL.md` and `.agents/skills/frontend-ui-engineering/SKILL.md`. D-011 and D-016 still win on truth and scope.
-- Follow the phuryn/product-engineering workflow: proposal and clickable prototype first; owner review; plan only after the proposal is accepted; build and verify; independent review before deploy/release.
-- When available in the coding agent, use the `product` skills for discovery and `app-stack` / `ai-shipping` skills for implementation and release.
-- Do not start production infrastructure, authentication, payment, API proxying, or live crawling until the owner approves the scoped plan.
+- Autonomous operator: `.cursor/rules/knowtheshape-autonomous-agent.mdc` (always apply). Understand → Diagnose → Decide → Plan → Execute → Verify → Record → Report. Level 3 owner approval still required for decision changes, Experiment 1 bar changes, and capabilities outside the Phase 1 approval (accounts, MCP, payments, proxy).
+- When the user requests a new feature or implementation, read `.agents/skills/build-vs-buy/SKILL.md` and follow it before writing code.
+- Phase 1 is **approved** (amended D-014). Implement in `web/` within BYOK / no-proxy / sample-label constraints. Discovery Bridge behaviour carries into the app; `prototype/index.html` stays as reference.
+- Frontend (D-017, `.cursor/rules/frontend-skills.mdc`): before creating or changing any user-facing screen, read and follow `.agents/skills/frontend-design/SKILL.md` and `.agents/skills/frontend-ui-engineering/SKILL.md`. D-011 still wins on truth labels.
+- Do not add authentication, payment, API proxying, MCP runtime, or live crawling until separately approved.
 - Visible changes must include the relevant tests and updated documentation.
+- Implementation progress is **not** proof of H01/H02 or willingness to pay.

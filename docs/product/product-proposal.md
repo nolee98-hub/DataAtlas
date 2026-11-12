@@ -1,9 +1,9 @@
 # Product proposal — KnowTheShape (working name)
 
-**Updated:** 2026-11-12 (propose re-run: Access Evaluation evidence)  
-**Status:** Direction confirmed (D-001–D-011). Priority exploration hypothesis: **Regional API Discovery / Asia–SEA** (D-020) — strategy choice, **not** validated demand. **Working product hypothesis (not an owner decision):** primary **B Access-first Evaluation**, supporting **thin C Connection Guidance**, secondary **A General Directory**. Ecosystem research frame (D-021) does not replace D-020 or prove H01. **Initial exploration market: Hong Kong** (D-022); Asia vision unchanged. **D-024:** evidence-led research now; Experiment 1 **deferred** (0/10). Phase 1 **not** approved (D-014). Full proposal **not accepted**.  
-**Prototype:** [`prototype/index.html`](../../prototype/index.html) (sample data only; Access Evaluation fields visible)  
-**Related:** [competitor-analysis.md](./competitor-analysis.md) · [target-users.md](./target-users.md) · [mvp-scope.md](./mvp-scope.md) · [validation-plan.md](./validation-plan.md) · [decision-log.md](./decision-log.md) · [../research/desk-research/access-evaluation-feasibility-2026-11-12.md](../research/desk-research/access-evaluation-feasibility-2026-11-12.md)
+**Updated:** 2026-11-12 (Phase 1 approved)  
+**Status:** Direction confirmed (D-001–D-011). **MVP direction approved (amended D-014):** primary **B Access-first Evaluation**, supporting **thin C Connection Guidance**, secondary **A General Directory**. This is implementation authorization, **not** experimental validation of H01/H02 or commercial demand. **D-024:** Experiment 1 **deferred** (0/10). Phase 1 engineering **approved** — see [phase1-approval-2026-11-12.md](./phase1-approval-2026-11-12.md).  
+**App:** [`web/`](../../web/) · Reference prototype: [`prototype/index.html`](../../prototype/index.html)  
+**Related:** [competitor-analysis.md](./competitor-analysis.md) · [target-users.md](./target-users.md) · [mvp-scope.md](./mvp-scope.md) · [validation-plan.md](./validation-plan.md) · [decision-log.md](./decision-log.md) · [phase1-approval-2026-11-12.md](./phase1-approval-2026-11-12.md)
 
 ## What was shared / already exists
 
@@ -34,7 +34,7 @@ Do not silently change these. Full table: [decision-log.md](./decision-log.md).
 | D-009 | MCP is lightweight discovery with progressive retrieval. |
 | D-010 | First MVP excludes API resale, unified billing, and payment processing. |
 | D-011 | Do not claim an API is live, verified, or available without evidence. |
-| D-014 | Phase 1 is not approved until Experiment 1 is reviewed. |
+| D-014 | Phase 1 MVP engineering approved 2026-11-12 (B + thin C, A secondary). Experiment 1 still deferred. |
 | D-015 | Stay machine-readable and agent-friendly. Automation depth is not approved. |
 | D-019 | Desk Research First — evidence prep only; does not complete Experiment 1. |
 | D-020 | Priority exploration: Regional API Discovery (Asia/SEA). Not market validation. |
@@ -211,3 +211,4 @@ Each with agent recommendation. Picks here do **not** auto-write D-rows.
 | 2026-11-12 | D-024: Experiment 1 deferred; evidence-led research now. H01/H02 desk reassessment filed. Bars unchanged. No Phase 1. | `docs/product/validation-strategy-update-2026-11-12.md`, `docs/research/desk-research/h01-h02-evidence-reassessment-2026-11-12.md` | H01 still unproven; H02 desk texture stronger |
 | 2026-11-12 | Same-task alternatives (HK traffic; C&SD ST-02) + six-case access-evaluation feasibility. Narrow to B + thin C. | `docs/research/desk-research/product-differentiation-validation-*.md`, `access-evaluation-feasibility-2026-11-12.md` | H01 discovery-missing weakened for tested classes; H02 texture stronger; behaviour still untested |
 | 2026-11-12 | Propose re-run: recommendation rewritten to B + thin C; prototype Access Evaluation fields added (illustrative). No D-row change. No Phase 1. | This file; `prototype/index.html` | H01–H07 still untested by interviews; Experiment 1 still 0/10 deferred |
+| 2026-11-12 | Owner approved Phase 1 MVP development under D-014; B + thin C, A secondary. Scaffold `web/` started. Experiment 1 remains 0/10 deferred. | `docs/product/phase1-approval-2026-11-12.md`; amended D-014 | H01–H07 still untested by interviews; engineering ≠ demand |

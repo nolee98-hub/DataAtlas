@@ -5,39 +5,28 @@ alwaysApply: true
 
 # Discovery Bridge v0
 
-Owner priority (D-016): first a validation-style static prototype, then technical verification. Phase 1 (Next.js, PostgreSQL, accounts, MCP) is not approved.
+Phase 1 is **approved** (amended D-014, 2026-11-12). Carry Discovery Bridge behaviour into `web/`. Keep `prototype/index.html` as a reference stimulus.
 
-## What the prototype is for
+## Product behaviour to preserve
 
-Layer 1 only. A person describes a need in plain language and sees 3–5 sample APIs, each with:
+A person describes a need in plain language and sees up to five candidates, each with:
 
 - Name
 - One-line use
-- How to start (link + short explanation)
+- How to start / thin Connection Guidance
+- Access Evaluation fields (params, app success, format, freshness evidence)
 - Access clarity and documentation clarity
 
-Output stays structured enough for a later agent (D-015). Matches BYOK and no resale (D-008, D-010). Every record stays illustrative. Do not claim a source is live or verified.
+Output stays structured enough for a later agent (D-015). Matches BYOK and no resale (D-008, D-010). Every sample record stays illustrative. Do not claim a source is live or verified without evidence (D-011).
 
-## Do not build
+## Do not build (still)
 
 - Applying for an API on the user's behalf
 - Proxying or reselling calls
-- A scoring engine
-- A database, accounts, crawling, or a production deploy
-
-“Obtain the API through KnowTheShape” conflicts with D-008 and D-010. It needs its own decision.
-
-## Order
-
-| Now | Later |
-|---|---|
-| Adjust `prototype/index.html` so the flow above can be tried | Technical certification of real docs, schemas, and endpoints |
-| Watch continue / abandon / reason. Do not invent results | Phase 1 stack only after a separate approval |
-
-## Audience
-
-“Individuals and small SMEs with low technical background” is a hypothesis. Confirmed users remain developers, AI agent builders, and small SaaS teams (D-007).
+- Credential custody
+- Accounts, payments, MCP runtime (out of current Phase 1 approval)
+- Invented verification results
 
 ## Reference
 
-`docs/engineering/discovery-bridge-v0.md`. Experiment 1 bars are unchanged.
+`docs/engineering/discovery-bridge-v0.md` · `docs/product/phase1-approval-2026-11-12.md`. Experiment 1 bars unchanged and deferred.

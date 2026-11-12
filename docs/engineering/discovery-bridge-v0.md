@@ -1,10 +1,10 @@
 # Background application plan — Discovery Bridge v0
 
 **Updated:** 2026-11-08  
-**Status:** Draft spec, filed for planning. **Not** approved to build. Phase 1 remains blocked (D-014).  
-**Source:** Owner draft `spec-discovery-bridge-v0`.  
-**Foreground now:** static prototype + Experiment 1. This document is the **background** shape of a later app.  
-**Execution plan (validation only):** [../superpowers/plans/2026-11-08-discovery-bridge-validation.md](../superpowers/plans/2026-11-08-discovery-bridge-validation.md).
+**Status:** Discovery Bridge behaviour approved; Phase 1 app build approved (amended D-014, 2026-11-12). Static page remains a reference.  
+**Source:** Owner draft `spec-discovery-bridge-v0`; Phase 1 lift in [phase1-approval-2026-11-12.md](../product/phase1-approval-2026-11-12.md).  
+**Foreground now:** implement layer 1 + Access Evaluation in `web/`. Keep `prototype/index.html` as reference.  
+**Execution plan:** [../superpowers/plans/2026-11-12-phase1-mvp-foundation.md](../superpowers/plans/2026-11-12-phase1-mvp-foundation.md).
 
 ## Stage gate (build vs buy)
 
