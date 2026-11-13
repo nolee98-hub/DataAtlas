@@ -1,5 +1,5 @@
 import type { CatalogFilters, SourceRecord } from "@/lib/types";
-import { canDisplayAsVerified } from "@/lib/verification";
+import type { TrustStatus } from "@/lib/trust/derive";
 
 const STOP = new Set([
   "in",
@@ -48,10 +48,10 @@ function haystack(s: SourceRecord): string {
     .toLowerCase();
 }
 
-export function searchSources(
-  sources: SourceRecord[],
+export function searchSources<T extends SourceRecord>(
+  sources: T[],
   filters: CatalogFilters = {},
-): { results: SourceRecord[]; total: number } {
+): { results: T[]; total: number } {
   const terms = tokens(filters.q ?? "");
   const regions = filters.regions ?? [];
   const categories = filters.categories ?? [];
@@ -81,9 +81,108 @@ export function getSourceById(
   return sources.find((s) => s.id === id);
 }
 
-export function publicLabel(s: SourceRecord): string {
+export function isVerificationSuspended(s: SourceRecord): boolean {
+  return Boolean(s.verificationSuspendedAt);
+}
+
+export function publicLabel(
+  s: SourceRecord,
+  trustStatus?: TrustStatus,
+): string {
   if (s.recordKind === "sample") return "Sample listing";
-  if (s.recordKind === "verified" && canDisplayAsVerified(s)) return "Verified";
-  if (s.recordKind === "verified") return "Unverified";
-  return "Unverified";
+  // O1 Shape B — never present a Verified claim while suspended.
+  if (isVerificationSuspended(s)) return "Verification suspended";
+  const trust = trustStatus ?? "UNPUBLISHED";
+  if (trust === "VERIFIED") return "Verified";
+  if (trust === "STALE") return "Stale";
+  if (trust === "OBSERVED") return "Observed";
+  return "Unpublished";
+}
+
+/** Public discovery list: samples + published VERIFIED only (O3 D2 list side). */
+export function isPublicCatalogEntry(
+  s: SourceRecord & { trustStatus: TrustStatus },
+): boolean {
+  if (s.recordKind === "sample") return true;
+  if (isVerificationSuspended(s)) return false;
+  return s.published === true && s.trustStatus === "VERIFIED";
+}
+
+/**
+ * Known detail URL access (O3 D2 + O1 Shape B).
+ * STALE detail allowed when published; suspended curated detail allowed.
+ * Never implies Verified badge (use publicLabel).
+ */
+export function isDetailAccessible(
+  s: SourceRecord & { trustStatus: TrustStatus },
+): boolean {
+  if (s.recordKind === "sample") return true;
+  if (isVerificationSuspended(s)) return true;
+  if (s.published !== true) return false;
+  return s.trustStatus === "VERIFIED" || s.trustStatus === "STALE";
+}
+
+export function shortlistResultsCopy(
+  results: Array<SourceRecord & { trustStatus: TrustStatus }>,
+): { sectionBlurb: string; heroCaveat: string } {
+  const hasCuratedVerified = results.some(
+    (r) =>
+      r.recordKind === "curated" &&
+      r.trustStatus === "VERIFIED" &&
+      !isVerificationSuspended(r),
+  );
+  if (!hasCuratedVerified) {
+    return {
+      sectionBlurb:
+        "Compare required params, application success, format integrity, and freshness evidence — all sample labels.",
+      heroCaveat:
+        "It does not call live APIs or verify publishers.",
+    };
+  }
+  return {
+    sectionBlurb:
+      "Sample listings stay labelled Sample. Curated sources show Trust separately from Access Evaluation chips.",
+    heroCaveat:
+      "Verified means recorded docs and a local BYOK observation in window — not a live publisher guarantee.",
+  };
+}
+
+/** F18 E2: map ledger overallStatus to chip text (no static PASS substitute). */
+export function ledgerAppSuccessChip(
+  source: SourceRecord & {
+    evaluationOverall?: string | null;
+  },
+): { text: string; comparable: boolean } {
+  if (source.recordKind === "sample") {
+    return { text: source.evalAppSuccess, comparable: false };
+  }
+  const overall = source.evaluationOverall?.trim();
+  if (!overall) {
+    return {
+      text: "No ledger evaluation",
+      comparable: false,
+    };
+  }
+  return { text: overall, comparable: true };
+}
+
+export function ledgerRequiredChip(
+  source: SourceRecord & { evaluationRequired?: string | null },
+): string {
+  if (source.recordKind === "sample") return source.evalRequiredParams;
+  return source.evaluationRequired?.trim() || "No ledger evaluation";
+}
+
+export function ledgerFormatChip(
+  source: SourceRecord & { evaluationFormat?: string | null },
+): string {
+  if (source.recordKind === "sample") return source.evalFormatCheck;
+  return source.evaluationFormat?.trim() || "No ledger evaluation";
+}
+
+export function ledgerCheckedChip(
+  source: SourceRecord & { evaluationCheckedAt?: string | null },
+): string {
+  if (source.recordKind === "sample") return source.evalLastChecked;
+  return source.evaluationCheckedAt?.trim() || "No ledger evaluation";
 }

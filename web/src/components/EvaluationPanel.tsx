@@ -138,7 +138,8 @@ export function EvaluationPanel({
         <div className="detail-box">
           <h4>Reproducibility · prior runs</h4>
           <p style={{ fontSize: 12, margin: "0 0 8px" }}>
-            {runs.length} sample evidence runs stored for this source. Comparisons
+            {runs.length} evidence runs stored for this source
+            {recordKind === "sample" ? " (sample-labelled)" : ""}. Comparisons
             only apply when rule version and probe conditions match.
           </p>
           {comparedToPrevious ? (

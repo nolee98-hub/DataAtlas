@@ -18,6 +18,8 @@ describe("mapSourceRow", () => {
     const mapped = mapSourceRow({
       ...insert,
       providerId: null,
+      termsReviewedAt: null,
+      verificationSuspendedAt: null,
       createdAt: new Date(),
       updatedAt: new Date(),
     });

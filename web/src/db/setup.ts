@@ -1,7 +1,8 @@
 /**
- * Local setup: migrate (PGlite or note Postgres) + seed sample catalog + evaluation runs.
- * Usage: npx tsx src/db/setup.ts
+ * Local setup: migrate + seed sample catalog + sample evaluation runs.
+ * Never deletes curated evaluation_runs or curated verification_checks.
  */
+import { inArray, eq, sql } from "drizzle-orm";
 import { createPgliteRaw, createDb } from "@/db/client";
 import { applySqlMigrations } from "@/db/migrate-sql";
 import { SAMPLE_SOURCES } from "@/data/sample-sources";
@@ -9,7 +10,7 @@ import { SAMPLE_EVALUATION_OBSERVATIONS } from "@/data/sample-evaluation-observa
 import { sourceToInsert } from "@/db/mappers";
 import * as schema from "@/db/schema";
 import { createEvaluationRepository } from "@/lib/evaluation-repository";
-import { sql } from "drizzle-orm";
+import { validatePostMigration } from "@/db/post-migration-validate";
 
 async function main() {
   if (!process.env.DATABASE_URL?.trim()) {
@@ -22,12 +23,14 @@ async function main() {
     }
   } else {
     console.log(
-      "DATABASE_URL set — ensure drizzle-kit migrate has been run against Postgres.",
+      "DATABASE_URL set — ensure drizzle-kit migrate / SQL migrations have been applied.",
     );
   }
 
   const handle = await createDb();
   try {
+    await validatePostMigration(handle.db);
+
     for (const source of SAMPLE_SOURCES) {
       await handle.db
         .insert(schema.sources)
@@ -41,15 +44,37 @@ async function main() {
         });
     }
 
-    // Re-seed illustrative evaluation evidence (sample only).
-    await handle.db.delete(schema.evaluationRuns);
+    const sampleIds = SAMPLE_SOURCES.map((s) => s.id);
+
+    const sampleRuns = await handle.db
+      .select({ id: schema.evaluationRuns.id })
+      .from(schema.evaluationRuns)
+      .where(eq(schema.evaluationRuns.recordKind, "sample"));
+    const sampleRunIds = sampleRuns.map((r) => r.id);
+
+    if (sampleRunIds.length > 0) {
+      await handle.db
+        .delete(schema.verificationChecks)
+        .where(inArray(schema.verificationChecks.evaluationRunId, sampleRunIds));
+    }
+
+    if (sampleIds.length > 0) {
+      await handle.db
+        .delete(schema.verificationChecks)
+        .where(inArray(schema.verificationChecks.sourceId, sampleIds));
+    }
+
+    await handle.db
+      .delete(schema.evaluationRuns)
+      .where(eq(schema.evaluationRuns.recordKind, "sample"));
+
     const evalRepo = createEvaluationRepository(handle.db);
     for (const obs of SAMPLE_EVALUATION_OBSERVATIONS) {
       await evalRepo.insertFromObservation(obs, "sample");
     }
 
     console.log(
-      `Setup complete: ${SAMPLE_SOURCES.length} sample sources, ${SAMPLE_EVALUATION_OBSERVATIONS.length} evaluation runs on ${handle.kind}.`,
+      `Setup complete: ${SAMPLE_SOURCES.length} sample sources, ${SAMPLE_EVALUATION_OBSERVATIONS.length} sample evaluation runs on ${handle.kind}. Curated evidence preserved.`,
     );
   } finally {
     await handle.close();

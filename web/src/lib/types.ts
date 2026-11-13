@@ -1,7 +1,14 @@
 import { z } from "zod";
 
-export const RecordKindSchema = z.enum(["sample", "unverified", "verified"]);
+export const RecordKindSchema = z.enum(["sample", "curated"]);
 export type RecordKind = z.infer<typeof RecordKindSchema>;
+
+export {
+  TrustStatusSchema,
+  type TrustStatus,
+  FreshnessClassSchema,
+  type FreshnessClass,
+} from "@/lib/trust/derive";
 
 export const AccessModelSchema = z.enum(["Open", "Key", "Commercial"]);
 export type AccessModel = z.infer<typeof AccessModelSchema>;
@@ -37,9 +44,24 @@ export const SourceRecordSchema = z.object({
   evalLastChecked: z.string(),
   knownFailure: z.string(),
   connectionGuide: z.string(),
+  published: z.boolean().optional(),
+  publisherAuthorityUrl: z.string().optional(),
+  licenceUrl: z.string().optional(),
+  licenceNotes: z.string().optional(),
+  /** ISO timestamp when O1 Shape B suspension is active; not a Trust enum. */
+  verificationSuspendedAt: z.string().datetime().nullable().optional(),
 });
 
 export type SourceRecord = z.infer<typeof SourceRecordSchema>;
+
+export type CatalogSourceView = SourceRecord & {
+  trustStatus: import("@/lib/trust/derive").TrustStatus;
+  /** Latest curated evaluation fields when ledger-backed (F18 E2). */
+  evaluationOverall?: string | null;
+  evaluationRequired?: string | null;
+  evaluationFormat?: string | null;
+  evaluationCheckedAt?: string | null;
+};
 
 export type CatalogFilters = {
   q?: string;

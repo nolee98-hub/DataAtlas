@@ -1,24 +1,37 @@
 import Link from "next/link";
-import type { SourceRecord } from "@/lib/types";
-import { publicLabel } from "@/lib/catalog";
+import type { CatalogSourceView } from "@/lib/types";
+import {
+  ledgerAppSuccessChip,
+  ledgerCheckedChip,
+  ledgerFormatChip,
+  ledgerRequiredChip,
+  publicLabel,
+} from "@/lib/catalog";
 
-function accessLabel(access: SourceRecord["access"]) {
+function accessLabel(access: CatalogSourceView["access"]) {
   if (access === "Open") return "Open access";
   if (access === "Key") return "API key";
   return "Commercial";
 }
 
-function accessClass(access: SourceRecord["access"]) {
+function accessClass(access: CatalogSourceView["access"]) {
   if (access === "Open") return "tag green";
   if (access === "Commercial") return "tag gold";
   return "tag";
 }
 
 function successClass(text: string) {
-  return /Fail|Partial|Unknown/i.test(text) ? "eval-warn" : "eval-ok";
+  return /Fail|Partial|Unknown|No ledger|NOT_TESTED/i.test(text)
+    ? "eval-warn"
+    : "eval-ok";
 }
 
-export function SourceCard({ source }: { source: SourceRecord }) {
+export function SourceCard({ source }: { source: CatalogSourceView }) {
+  const label = publicLabel(source, source.trustStatus);
+  const appChip = ledgerAppSuccessChip(source);
+  const required = ledgerRequiredChip(source);
+  const format = ledgerFormatChip(source);
+  const checked = ledgerCheckedChip(source);
   return (
     <Link className="api-card" href={`/sources/${source.id}`}>
       <div className="api-icon" aria-hidden>
@@ -27,7 +40,7 @@ export function SourceCard({ source }: { source: SourceRecord }) {
       <div>
         <div className="api-title">
           <h3>{source.name}</h3>
-          <span className="sample-tag">{publicLabel(source)}</span>
+          <span className="sample-tag">{label}</span>
         </div>
         <p className="api-desc">{source.use || source.description}</p>
         <div className="meta">
@@ -37,24 +50,33 @@ export function SourceCard({ source }: { source: SourceRecord }) {
             {accessLabel(source.access)}
           </span>
         </div>
-        <div className="eval-strip" aria-label="Access Evaluation sample">
+        <div
+          className="eval-strip"
+          aria-label={
+            source.recordKind === "curated"
+              ? "Access Evaluation from ledger"
+              : "Access Evaluation (sample)"
+          }
+        >
           <div className="eval-line">
-            <span className="eval-k">App success</span>
-            <b className={successClass(source.evalAppSuccess)}>
-              {source.evalAppSuccess}
-            </b>
+            <span className="eval-k">
+              {source.recordKind === "curated"
+                ? "Eval overall"
+                : "App success"}
+            </span>
+            <b className={successClass(appChip.text)}>{appChip.text}</b>
           </div>
           <div className="eval-line">
             <span className="eval-k">Required</span>
-            <b>{source.evalRequiredParams}</b>
+            <b className={successClass(required)}>{required}</b>
           </div>
           <div className="eval-line">
             <span className="eval-k">Format</span>
-            <b>{source.evalFormatCheck}</b>
+            <b className={successClass(format)}>{format}</b>
           </div>
           <div className="eval-line">
             <span className="eval-k">Checked</span>
-            <b>{source.evalLastChecked}</b>
+            <b>{checked}</b>
           </div>
         </div>
         <div className="provider">
@@ -62,7 +84,7 @@ export function SourceCard({ source }: { source: SourceRecord }) {
         </div>
       </div>
       <div className="card-right">
-        <span>Not checked</span>
+        <span>{label}</span>
         <span aria-hidden>↗</span>
       </div>
     </Link>

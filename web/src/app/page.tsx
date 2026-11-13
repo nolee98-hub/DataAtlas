@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { SourceCard } from "@/components/SourceCard";
-import { searchSources } from "@/lib/catalog";
+import { searchSources, shortlistResultsCopy } from "@/lib/catalog";
 import { listCatalogSources } from "@/lib/catalog-service";
 import type { AccessModel } from "@/lib/types";
 
@@ -45,6 +45,9 @@ export default async function HomePage({
     access,
     limit: 5,
   });
+  const copy = shortlistResultsCopy(results);
+  const allSample =
+    results.length > 0 && results.every((r) => r.recordKind === "sample");
 
   return (
     <AppShell>
@@ -55,8 +58,8 @@ export default async function HomePage({
         <h1>Evaluate a source before you connect.</h1>
         <p>
           Describe the data you need. This Phase 1 catalog shows up to five
-          illustrative matches with Access Evaluation fields and thin connection
-          steps. It does not call live APIs or verify publishers.
+          matches with Access Evaluation fields and thin connection steps.{" "}
+          {copy.heroCaveat}
         </p>
       </section>
       <p className="footer-note" style={{ marginBottom: 12 }}>
@@ -66,7 +69,7 @@ export default async function HomePage({
         </strong>
         {catalogOrigin === "sample-fallback"
           ? " — run npm run db:setup for DB-backed mode."
-          : " — sample-labelled rows only."}
+          : " — sample fixtures plus any published VERIFIED curated sources."}
       </p>
 
       <section className="search-card">
@@ -101,10 +104,7 @@ export default async function HomePage({
       <div className="section-head">
         <div>
           <h2>Shortlist with Access Evaluation</h2>
-          <p>
-            Compare required params, application success, format integrity, and
-            freshness evidence — all sample labels.
-          </p>
+          <p>{copy.sectionBlurb}</p>
         </div>
       </div>
 
@@ -176,7 +176,11 @@ export default async function HomePage({
               {q ? `for “${q}”` : "matching your filters"}
               {total > 5 ? " · validation view shows at most 5" : ""}
             </span>
-            <span>All listings marked as sample</span>
+            <span>
+              {allSample
+                ? "All listings marked as sample"
+                : "Trust and Evaluation shown per source"}
+            </span>
           </div>
 
           {results.length === 0 ? (
@@ -193,9 +197,9 @@ export default async function HomePage({
           )}
 
           <p className="footer-note">
-            All listings and Access Evaluation fields in this Phase 1 build are
-            illustrative sample data. No live API calls are made. BYOK — connect
-            directly to original publishers with your own credentials.
+            Sample fixtures remain illustrative. Published curated sources show
+            derived trust from local BYOK evidence. KnowTheShape does not call
+            publishers on your behalf. BYOK — connect with your own credentials.
           </p>
         </section>
       </div>

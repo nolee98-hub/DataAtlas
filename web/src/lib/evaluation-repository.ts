@@ -73,8 +73,8 @@ export function createEvaluationRepository(db: CatalogDb) {
 
     async insertFromObservation(
       observation: EvaluationObservation,
-      recordKind: "sample" | "unverified" = "sample",
-    ): Promise<AccessEvaluationResult> {
+      recordKind: "sample" | "curated" = "sample",
+    ): Promise<AccessEvaluationResult & { id: string }> {
       const safeObs: EvaluationObservation = {
         ...observation,
         requestParams: redactSecrets(observation.requestParams ?? {}),
@@ -90,25 +90,32 @@ export function createEvaluationRepository(db: CatalogDb) {
       const result = evaluateFromObservation(safeObs);
       const explanation = explainEvaluation(result);
 
-      await db.insert(schema.evaluationRuns).values({
-        sourceId: result.sourceId,
-        targetUrl: result.targetUrl,
-        httpMethod: result.httpMethod,
-        requestParamsSanitized: result.requestParamsSanitized,
-        evaluatedAt: new Date(result.evaluatedAt),
-        httpStatus:
-          safeObs.httpStatus != null ? String(safeObs.httpStatus) : null,
-        contentType: safeObs.contentType,
-        applicationResult: result.dimensions.application.status,
-        responseSummary: result.responseSummary,
-        ruleVersion: result.ruleVersion,
-        overallStatus: result.overallStatus,
-        dimensions: result.dimensions,
-        explanation,
-        recordKind,
-      });
+      const [row] = await db
+        .insert(schema.evaluationRuns)
+        .values({
+          sourceId: result.sourceId,
+          targetUrl: result.targetUrl,
+          httpMethod: result.httpMethod,
+          requestParamsSanitized: result.requestParamsSanitized,
+          evaluatedAt: new Date(result.evaluatedAt),
+          httpStatus:
+            safeObs.httpStatus != null ? String(safeObs.httpStatus) : null,
+          contentType: safeObs.contentType,
+          applicationResult: result.dimensions.application.status,
+          responseSummary: result.responseSummary,
+          ruleVersion: result.ruleVersion,
+          overallStatus: result.overallStatus,
+          dimensions: result.dimensions,
+          explanation,
+          recordKind,
+        })
+        .returning();
 
-      return result;
+      if (!row?.id) {
+        throw new Error("evaluation run insert did not return id");
+      }
+
+      return { ...result, id: row.id };
     },
   };
 }

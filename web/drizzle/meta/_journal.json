@@ -15,6 +15,20 @@
       "when": 1794500000000,
       "tag": "0001_evaluation_runs",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794600000000,
+      "tag": "0002_increment4_verification_ledger",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794700000000,
+      "tag": "0003_observation_attestations",
+      "breakpoints": true
     }
   ]
 }

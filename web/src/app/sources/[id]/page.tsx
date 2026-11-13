@@ -2,10 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { EvaluationPanel } from "@/components/EvaluationPanel";
-import { publicLabel } from "@/lib/catalog";
+import { VerificationPanel } from "@/components/VerificationPanel";
+import { isVerificationSuspended, publicLabel } from "@/lib/catalog";
 import {
   getCatalogSource,
   getSourceEvaluations,
+  getSourceVerificationChecks,
 } from "@/lib/catalog-service";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +23,9 @@ export default async function SourceDetailPage({
   const { source } = await getCatalogSource(id);
   if (!source) notFound();
   const evaluationRuns = await getSourceEvaluations(id);
+  const checks = await getSourceVerificationChecks(id);
+  const isSample = source.recordKind === "sample";
+  const suspended = isVerificationSuspended(source);
 
   return (
     <AppShell crumb={source.name}>
@@ -38,14 +43,38 @@ export default async function SourceDetailPage({
         <div className="meta">
           <span className="tag">{source.country}</span>
           <span className="tag">{source.category}</span>
-          <span className="sample-tag">{publicLabel(source)}</span>
+          <span className="sample-tag">
+            {publicLabel(source, source.trustStatus)}
+          </span>
         </div>
         <p style={{ color: "var(--muted)", marginTop: 10 }}>{source.description}</p>
-        <div className="notice">
-          Illustrative record. Evaluation evidence below is sample-labelled and
-          does not prove a live publisher works today. KnowTheShape does not
-          proxy calls or store publisher credentials (BYOK).
-        </div>
+        {isSample ? (
+          <div className="notice">
+            Illustrative record. Evaluation evidence below is sample-labelled and
+            does not prove a live publisher works today. KnowTheShape does not
+            proxy calls or store publisher credentials (BYOK).
+          </div>
+        ) : suspended ? (
+          <div className="notice">
+            Verification suspended — evidence under review. This source is not
+            presented as currently Verified. Suspension does not mean the
+            publisher API is unavailable. KnowTheShape does not proxy calls or
+            store publisher credentials (BYOK).
+          </div>
+        ) : (
+          <div className="notice">
+            Curated catalog record. Trust and evaluation are separate. KnowTheShape
+            does not proxy calls or store publisher credentials (BYOK).
+          </div>
+        )}
+
+        {!isSample && (
+          <VerificationPanel
+            trustStatus={source.trustStatus}
+            checks={checks}
+            verificationSuspended={suspended}
+          />
+        )}
 
         <EvaluationPanel
           runs={evaluationRuns}
@@ -100,7 +129,9 @@ export default async function SourceDetailPage({
         </div>
 
         <div className="detail-box">
-          <h4>Example endpoint · simulated</h4>
+          <h4>
+            {isSample ? "Example endpoint · simulated" : "Publisher endpoint"}
+          </h4>
           <div className="code">{source.endpointSample}</div>
           <p className="footer-note" style={{ marginTop: 10 }}>
             BYOK only. KnowTheShape does not store publisher credentials or proxy

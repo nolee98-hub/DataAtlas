@@ -40,6 +40,13 @@ export function mapSourceRow(row: SourceRow): SourceRecord {
     evalLastChecked: row.evalLastChecked,
     knownFailure: row.knownFailure,
     connectionGuide: row.connectionGuide,
+    published: row.published,
+    publisherAuthorityUrl: row.publisherAuthorityUrl ?? undefined,
+    licenceUrl: row.licenceUrl ?? undefined,
+    licenceNotes: row.licenceNotes ?? undefined,
+    verificationSuspendedAt: row.verificationSuspendedAt
+      ? row.verificationSuspendedAt.toISOString()
+      : null,
   };
 }
 
@@ -75,6 +82,13 @@ export function sourceToInsert(source: SourceRecord) {
     evalLastChecked: source.evalLastChecked,
     knownFailure: source.knownFailure,
     connectionGuide: source.connectionGuide,
-    published: true,
+    published:
+      source.recordKind === "sample" ? true : (source.published ?? false),
+    publisherAuthorityUrl: source.publisherAuthorityUrl ?? null,
+    licenceUrl: source.licenceUrl ?? null,
+    licenceNotes: source.licenceNotes ?? null,
+    verificationSuspendedAt: source.verificationSuspendedAt
+      ? new Date(source.verificationSuspendedAt)
+      : null,
   };
 }

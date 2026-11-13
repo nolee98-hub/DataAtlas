@@ -44,8 +44,24 @@ Rule version: `ae-1.0.0`
 Evidence table: `evaluation_runs` (sanitized params only — never store API keys)
 
 ```bash
-npm run db:setup   # seeds sample sources + illustrative evaluation runs
+npm run db:setup   # seeds sample sources + illustrative evaluation runs; preserves curated evidence
 ```
+
+## Trust / curation (Increment 4)
+
+Trust (derived, independent of evaluation): `SAMPLE` | `OBSERVED` | `VERIFIED` | `STALE`  
+
+```bash
+npm run db:setup
+# Operator-local sealed observations required (F13 / O2 A). One JSON file per source id.
+npx tsx --tsconfig tsconfig.json scripts/curate-hk-first-slice.ts --sealed-dir ./sealed-observations
+# Optional restore/publish after O1 criteria: add --publish (per-source gate; not a batch restore)
+node scripts/probe-composite-fk.mjs   # PGlite always; set DATABASE_URL for Postgres
+# O1 Shape B suspend (local ops): npx tsx --tsconfig tsconfig.json scripts/suspend-hk-first-slice.ts
+```
+
+`db:setup` never deletes curated `evaluation_runs` or curated `verification_checks`.  
+Curation without `--sealed-dir` is refused. Do not embed clock-stamped success payloads as sole evidence.
 
 ## Constraints
 
