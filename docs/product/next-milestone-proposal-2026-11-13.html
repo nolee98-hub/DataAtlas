@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Next milestone proposal — KnowTheShape (2026-11-13)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a2332;
+      --muted: #5a6578;
+      --paper: #f3f0e8;
+      --panel: #fffdf8;
+      --line: #c9c2b4;
+      --sea: #0f6b6b;
+      --sea-soft: #d7efef;
+      --warn: #8a4b12;
+      --warn-soft: #f3e2cf;
+      --danger: #7a2430;
+      --grid: rgba(26, 35, 50, 0.06);
+      --max: 52rem;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #e8efe8 0%, transparent 18rem),
+        repeating-linear-gradient(0deg, transparent, transparent 23px, var(--grid) 24px),
+        repeating-linear-gradient(90deg, transparent, transparent 23px, var(--grid) 24px),
+        var(--paper);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      line-height: 1.55;
+      font-size: 1.05rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header.hero {
+      padding: 1.5rem 0 2rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2rem;
+    }
+    .brand {
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0 0 0.75rem;
+    }
+    .lede { font-size: 1.15rem; max-width: 40rem; color: var(--muted); margin: 0 0 1.25rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .badge {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .badge.ok { background: var(--sea-soft); border-color: var(--sea); color: var(--sea); }
+    .badge.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+    .rec {
+      background: var(--panel);
+      border: 2px solid var(--sea);
+      padding: 1rem 1.15rem;
+      margin-top: 1rem;
+    }
+    .rec h2 { margin: 0 0 0.35rem; font-size: 1.1rem; font-family: "IBM Plex Serif", Georgia, serif; }
+    .rec p { margin: 0; }
+    h2 {
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-size: 1.45rem;
+      margin: 2.5rem 0 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+    p { margin: 0 0 0.85rem; }
+    a { color: var(--sea); }
+    .meta { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--panel);
+      margin: 0.75rem 0 1.25rem;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #ebe6db; font-weight: 600; }
+    .kind { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.78rem; white-space: nowrap; }
+    .grid3 {
+      display: grid;
+      gap: 0.65rem;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 1rem 0 1.5rem;
+    }
+    @media (max-width: 720px) {
+      .grid3 { grid-template-columns: 1fr; }
+    }
+    .cell {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      min-height: 5.5rem;
+      padding: 0.65rem 0.7rem;
+      position: relative;
+    }
+    .cell strong { display: block; font-size: 0.85rem; margin-bottom: 0.25rem; }
+    .cell span { font-size: 0.8rem; color: var(--muted); }
+    .cell.do-first {
+      border-color: var(--sea);
+      box-shadow: inset 0 0 0 1px var(--sea);
+      background: var(--sea-soft);
+    }
+    .cell.do-first::after {
+      content: "Do first";
+      position: absolute;
+      top: 0.35rem;
+      right: 0.45rem;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.68rem;
+      color: var(--sea);
+    }
+    .screen {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    .screen .job-tag {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--sea);
+      margin-bottom: 0.35rem;
+    }
+    .screen h3 { margin-top: 0; font-family: "IBM Plex Serif", Georgia, serif; }
+    .sample {
+      display: inline-block;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.7rem;
+      border: 1px dashed var(--warn);
+      color: var(--warn);
+      padding: 0.1rem 0.35rem;
+      margin-left: 0.35rem;
+    }
+    .mock-ui {
+      border: 1px solid var(--line);
+      background: #faf8f3;
+      padding: 0.85rem;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .mock-ui .row { display: flex; justify-content: space-between; gap: 0.5rem; border-bottom: 1px solid var(--line); padding: 0.4rem 0; }
+    .mock-ui .row:last-child { border-bottom: 0; }
+    .chip { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.72rem; padding: 0.15rem 0.4rem; background: var(--warn-soft); color: var(--warn); }
+    .chip.ok { background: var(--sea-soft); color: var(--sea); }
+    ul { margin: 0.4rem 0 1rem; padding-left: 1.2rem; }
+    li { margin-bottom: 0.35rem; }
+    .decision {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 1rem;
+      margin: 0.75rem 0;
+    }
+    .decision label { display: block; margin: 0.35rem 0; cursor: pointer; }
+    button.copy {
+      margin-top: 0.75rem;
+      background: var(--ink);
+      color: var(--paper);
+      border: 0;
+      padding: 0.55rem 0.9rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    button.copy:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+    .footnote { font-size: 0.85rem; color: var(--muted); }
+    nav.toc a { margin-right: 0.85rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="meta">Updated 2026-11-13 · Status: draft for owner review · Implementation authorization: not granted</p>
+      <h1 class="brand">KnowTheShape</h1>
+      <p class="lede">Next milestone proposal. Keep the product useful for builders who need Asia data access clarity, without hanging that usefulness on one laptop, and without treating cloud as demand proof.</p>
+      <div class="badge-row">
+        <span class="badge ok">D-014 Phase 1 approved</span>
+        <span class="badge ok">D-026 Increment 4 ACCEPTED</span>
+        <span class="badge warn">0002/0003 Postgres NOT VERIFIED</span>
+        <span class="badge warn">Experiment 1 · 0/10 Deferred</span>
+      </div>
+      <div class="rec" id="recommendation">
+        <h2>Recommendation</h2>
+        <p><strong>Milestone B first.</strong> Prove full PostgreSQL product migrations <code>0002</code>/<code>0003</code> on an isolated local database with <code>drizzle-kit migrate</code> and <code>pg_constraint</code> evidence. Candidate A is already largely complete in Git. Staging (C) comes after B as a separate Level 3 authorization. Do not combine B and C into one oversized phase.</p>
+      </div>
+      <nav class="toc" aria-label="Sections">
+        <a href="#evidence">Evidence</a>
+        <a href="#alternatives">Alternatives</a>
+        <a href="#compare">Compare</a>
+        <a href="#jobs">Jobs</a>
+        <a href="#cloud">Cloud notes</a>
+        <a href="#decisions">Decide</a>
+      </nav>
+    </header>
+
+    <section id="shared">
+      <h2>What was shared</h2>
+      <ul>
+        <li>Owner brief for this assessment (proposal mode only, no implementation).</li>
+        <li>Living product thesis in <code>docs/product/product-proposal.md</code> (kept intact; this page is the next-milestone record).</li>
+        <li>Prior sequencing preference 1→2 then decide 3|4, and the agent-store multi-phase plan for baseline then Postgres proof.</li>
+        <li>Hard boundaries. BYOK, no proxy, no accounts/MCP/payments in current approval. D-026 does not authorize deploy or restore.</li>
+      </ul>
+    </section>
+
+    <section id="evidence">
+      <h2>Evidence</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Claim</th><th>Kind</th><th>Source, date read</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>E1</td><td>Increment 4 is ACCEPTED with residuals including Postgres product migrate NOT VERIFIED.</td><td class="kind">observed</td><td><code>docs/product/increment4-final-acceptance-2026-11-13.md</code>, <code>decision-log.md</code> D-026, 2026-11-13</td></tr>
+          <tr><td>E2</td><td><code>HEAD</code> and <code>origin/main</code> both point to <code>851fb60</code>. Working tree clean. Owner’s “ahead 2 / dirty tree / uncommitted I4” snapshot is stale.</td><td class="kind">observed</td><td><code>git rev-parse</code> / <code>git status</code> in this session, 2026-11-13</td></tr>
+          <tr><td>E3</td><td>Composite-FK probe PASS is not product-schema migrate PASS. Probe uses throwaway <code>*_fk_probe</code> tables.</td><td class="kind">observed</td><td><code>project-status.md</code>; <code>web/scripts/probe-composite-fk.mjs</code>; remediation completion §7/§9, 2026-11-13</td></tr>
+          <tr><td>E4</td><td>With <code>DATABASE_URL</code> set, <code>db:setup</code> does not apply SQL. <code>validatePostMigration</code> does not read <code>pg_constraint</code>.</td><td class="kind">observed</td><td><code>web/src/db/setup.ts</code>, <code>post-migration-validate.ts</code>; migrate-path investigation, 2026-11-13</td></tr>
+          <tr><td>E5</td><td>Product migrate path on Postgres is <code>npm run db:migrate</code> (<code>drizzle-kit migrate</code>) via journal entries 0000–0003.</td><td class="kind">observed</td><td><code>web/package.json</code>, <code>web/drizzle/meta/_journal.json</code>, 2026-11-13</td></tr>
+          <tr><td>E6</td><td>Owner wants a public web app that does not depend on a personal computer staying on.</td><td class="kind">owner preference</td><td>Owner brief, 2026-11-13</td></tr>
+          <tr><td>E7</td><td>Engineering assessment already names Vercel/Fly/Railway-class host + managed Postgres when deploy is approved.</td><td class="kind">observed</td><td><code>docs/engineering/assessment-and-plan.md</code> § Environment / deploy, read 2026-11-13</td></tr>
+          <tr><td>E8</td><td>Vercel Hobby $0; Pro $20/mo. Hobby is for non-commercial personal use per Vercel fair-use guidance cited in secondary writeups; commercial use needs Pro or Enterprise.</td><td class="kind">observed</td><td><a href="https://vercel.com/pricing">vercel.com/pricing</a>, <a href="https://vercel.com/docs/plans/hobby">Hobby docs</a>, read 2026-11-13</td></tr>
+          <tr><td>E9</td><td>Neon Free is $0 with 100 projects, 1 GB storage/project, 100 CU-hours/project/month, scale-to-zero after idle.</td><td class="kind">observed</td><td><a href="https://neon.com/docs/introduction/plans">neon.com/docs/introduction/plans</a>, <a href="https://neon.com/pricing">neon.com/pricing</a>, read 2026-11-13</td></tr>
+          <tr><td>E10</td><td>Render free web services spin down after idle; free Postgres expires after 30 days, no backups. Paid Postgres starts at $6/mo on their pricing table.</td><td class="kind">observed</td><td><a href="https://render.com/docs/free">render.com/docs/free</a>, <a href="https://render.com/pricing">render.com/pricing</a>, read 2026-11-13</td></tr>
+          <tr><td>E11</td><td>Experiment 1 stays 0/10 Deferred. Engineering is not demand proof.</td><td class="kind">observed</td><td>D-024, D-026, <code>validation-plan.md</code>, 2026-11-13</td></tr>
+          <tr><td>E12</td><td>Five HK sources remain O1 Shape B suspended. Restore needs a separate Level 3 act.</td><td class="kind">observed</td><td>O1–O5 records; <code>suspend-hk-first-slice.ts</code> <code>SUSPEND_IDS</code>, 2026-11-13</td></tr>
+          <tr><td>E13</td><td>A public staging URL will make Experiment 1 recruitment easier than laptop-only demos.</td><td class="kind">agent inference, from E6 and E11</td><td>—</td></tr>
+          <tr><td>E14</td><td>Skipping Postgres product migrate before staging will ship an unverified ledger schema into the first shared environment.</td><td class="kind">agent inference, from E1 E3 E4 E5</td><td>—</td></tr>
+          <tr><td>E15</td><td>Teams will pay for KnowTheShape soon after a public URL exists.</td><td class="kind">unsupported assumption</td><td>Named only; contradicts D-003/D-010 free-first posture until tested</td></tr>
+        </tbody>
+      </table>
+      <p class="footnote">Hypotheses H01/H02 remain untested by interviews. This milestone proposal does not rewrite them.</p>
+    </section>
+
+    <section id="alternatives">
+      <h2>Alternatives people actually use</h2>
+      <p>For the discovery job (not hosting).</p>
+      <ul>
+        <li><strong>Google + official portals</strong> (substitute). Fast for known agencies; weak on access/freshness comparison. Desk work already weakened “discovery missing” for some HK official classes.</li>
+        <li><strong>GitHub README hunting</strong> (substitute). Free; uneven metadata.</li>
+        <li><strong>Global API marketplaces</strong> (direct competitors / directories). Position as catalogs; Asia depth and evidence posture vary. Marketing is not capability proof.</li>
+        <li><strong>Doing nothing / stay local-only</strong>. Zero hosting cost; blocks shared demos; owner preference E6 rejects this as the end state.</li>
+      </ul>
+      <p>For “keep the app reachable without my laptop”.</p>
+      <ul>
+        <li><strong>Managed Next.js + managed Postgres</strong> (Vercel + Neon class). Fits D-013 stack. Assessed below.</li>
+        <li><strong>Single-platform app+DB</strong> (Render class). Simpler ops; free DB expiry is a real footgun for anything called staging.</li>
+        <li><strong>VPS + Docker Compose</strong>. Full control; higher maintenance. No advantage for current MVP scale.</li>
+      </ul>
+    </section>
+
+    <section id="hypotheses">
+      <h2>Hypotheses for this decision</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Hypothesis</th><th>Rests on</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>NM-H1</td><td>Product migrate on real Postgres will succeed for 0000–0003 with the four named constraints present.</td><td>E5, journal + SQL files</td><td>untested</td></tr>
+          <tr><td>NM-H2</td><td>A shared staging URL is required before Experiment 1 can resume usefully.</td><td>E6, E13</td><td>untested; not required by D-024</td></tr>
+          <tr><td>NM-H3</td><td>Further catalog UX on sample data alone will not change H01/H02 without users.</td><td>E11, product-proposal H01/H02</td><td>agent inference</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Weakest consequential assumption:</strong> NM-H1. If product migrate fails on Compose Postgres 16 (or needs schema fixes), staging architecture work should wait and the milestone becomes a migrate fix, not a host bake-off.</p>
+    </section>
+
+    <section id="compare">
+      <h2>Candidate comparison</h2>
+      <table>
+        <thead>
+          <tr><th>Candidate</th><th>User value</th><th>Risk reduced</th><th>Effort</th><th>Cost</th><th>Auth needed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A</strong> Land I4 baseline</td><td>Traceability for maintainers</td><td>Lost work / unclear HEAD</td><td>Low now</td><td>$0</td><td>Commit already done (E2)</td></tr>
+          <tr><td><strong>B</strong> Postgres product migrate proof</td><td>Indirect. Trust ledger integrity on the stack we claim</td><td>Unverified schema entering staging/restore</td><td>Small–medium</td><td>$0 local</td><td>Within Phase 1 residual close-out; still no prod mutate</td></tr>
+          <tr><td><strong>C</strong> Cloud staging readiness</td><td>Shared URL for demos / later Experiment 1</td><td>Laptop dependency (E6)</td><td>Medium+</td><td>Often $0–$20+/mo (E8–E10)</td><td><strong>Level 3</strong> deploy authorization (D-026)</td></tr>
+          <tr><td><strong>D</strong> Further Phase 1 catalog</td><td>Direct UX on Access-first Evaluation</td><td>Thin catalog / sparse filters</td><td>Medium</td><td>$0</td><td>Inside D-014 if no restore/accounts/MCP</td></tr>
+          <tr><td><strong>E</strong> Resume Experiment 1</td><td>Demand evidence</td><td>Building blind</td><td>High (recruitment)</td><td>Time</td><td>Owner resume only (D-024)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Impact × effort (what people see vs cost)</h3>
+      <div class="grid3" role="img" aria-label="Impact effort grid">
+        <div class="cell"><strong>High impact / high effort</strong><span>C staging deploy after auth. E Experiment 1.</span></div>
+        <div class="cell do-first"><strong>High impact / low effort</strong><span>B Postgres product migrate proof. Closes D-026 residual that blocks honest staging.</span></div>
+        <div class="cell"><strong>Low impact / low effort</strong><span>A baseline note polish. Already landed at 851fb60.</span></div>
+        <div class="cell"><strong>Medium impact / medium effort</strong><span>D catalog polish on sample data. Visible, does not prove H01.</span></div>
+        <div class="cell"><strong>Skip as next</strong><span>C before B. Couples host work to unverified schema (E14).</span></div>
+        <div class="cell"><strong>Later sequence</strong><span>B → owner Level 3 for C → optional D or E.</span></div>
+      </div>
+
+      <h3>Directions (real choice)</h3>
+      <ol>
+        <li><strong>B then C (recommended).</strong> Prove schema. Then separately authorize a non-production staging stack. Matches prior 1→2 sequencing and D-026 residuals.</li>
+        <li><strong>Paper C only, then B.</strong> Architecture memo without accounts or deploy. Useful, but does not close the NOT VERIFIED residual that already blocks confidence.</li>
+        <li><strong>D now.</strong> Visible catalog improvements on sample/PGlite. Fine as parallel after B starts, weak as the sole next milestone while Postgres integrity is open.</li>
+      </ol>
+    </section>
+
+    <section id="milestone">
+      <h2>Recommended milestone · PostgreSQL product migrate verification</h2>
+      <p><strong>Who it is for.</strong> The owner and maintainers who must trust the ledger before any shared environment. Downstream, builders who will rely on Access Evaluation integrity.</p>
+      <p><strong>Value.</strong> KnowTheShape claims a PostgreSQL + Drizzle product schema. Closing the migrate residual turns that claim into reproducible evidence.</p>
+      <p><strong>In scope</strong></p>
+      <ul>
+        <li>Isolated DB <code>knowtheshape_migrate_proof</code> on local Compose Postgres.</li>
+        <li><code>drizzle-kit migrate</code> for 0000–0003 with shell-exported <code>DATABASE_URL</code>.</li>
+        <li><code>pg_constraint</code> proof for <code>verification_checks_run_source_fk</code>, <code>verification_checks_complete_integrity_chk</code>, <code>observation_attestations_source_fk</code>, <code>observation_attestations_run_source_fk</code>.</li>
+        <li>Negative checks. Cross-source FK rejected; invalid complete-row CHECK rejected.</li>
+        <li>Reproducible script + evidence doc. Update living status residual when VERIFIED.</li>
+      </ul>
+      <p><strong>Out of scope</strong></p>
+      <ul>
+        <li>Cloud accounts, deploy, production DB, domain purchase.</li>
+        <li>Publisher restore / <code>--publish</code>.</li>
+        <li>Accounts, MCP, payments, proxy.</li>
+        <li>Experiment 1 recruitment.</li>
+        <li>Treating probe PASS or <code>db:setup</code> as migrate PASS.</li>
+      </ul>
+      <p><strong>Acceptance criteria</strong></p>
+      <ul>
+        <li>Script prints <code>PRODUCT_MIGRATE_PASS=1</code> and exits 0 on the proof database.</li>
+        <li>Evidence file records engine version, database name, migrate log, and the four constraint names.</li>
+        <li>At least one documented negative FK failure and one CHECK failure.</li>
+        <li><code>project-status.md</code> residual flips to VERIFIED with evidence link.</li>
+        <li>No publish/restore/deploy occurred.</li>
+      </ul>
+      <p><strong>Dependencies / risks.</strong> Compose is Postgres 16 while the earlier probe was 18.7 (E3). Partial schema on a reused DB can break <code>ADD CONSTRAINT</code>. Empty proof DB preferred. <code>web/.env.local</code> alone may not feed <code>drizzle-kit</code>; export in shell.</p>
+      <p><strong>Owner approval.</strong> Executing B as local verification of an accepted residual does not need a new product-scope decision. It still needs an explicit “go” to run migrations and write the verifier. Deploy (C) needs a separate Level 3 decision after B.</p>
+      <p><strong>Short staged plan (if go)</strong></p>
+      <ol>
+        <li>Confirm Git baseline note if desired (optional polish on A).</li>
+        <li>Add verifier script + run on <code>knowtheshape_migrate_proof</code>.</li>
+        <li>Write evidence review + flip residual wording.</li>
+        <li>Stop. Present B result. Then decide C vs D vs restore.</li>
+      </ol>
+    </section>
+
+    <section id="jobs">
+      <h2>Jobs map</h2>
+      <p>This artifact’s jobs are for the owner deciding the next milestone, not for end-user discovery (that jobs map lives in the product proposal / app).</p>
+      <table>
+        <thead>
+          <tr><th>Job, in the owner’s words</th><th>Screen</th><th>One question</th><th>Primary action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. See what is actually true in the repo right now</td><td>Hero + Evidence</td><td>Is my Git snapshot still right?</td><td>Read E2 badges</td></tr>
+          <tr><td>2. Compare what to do next</td><td>Compare + grid</td><td>What reduces the highest risk soonest?</td><td>Pick a candidate</td></tr>
+          <tr><td>3. Understand cloud without authorizing it</td><td>Cloud notes + Screen C</td><td>What would staging cost and require?</td><td>Defer or authorize later</td></tr>
+          <tr><td>4. Lock the next go / no-go</td><td>Open decisions</td><td>Do I authorize B now?</td><td>Copy choice into chat</td></tr>
+        </tbody>
+      </table>
+
+      <div class="screen" id="screen-b">
+        <div class="job-tag">Job 2 · Screen B · sample evidence layout</div>
+        <h3>Postgres product migrate proof<span class="sample">sample UI</span></h3>
+        <div class="mock-ui" aria-label="Illustrative proof checklist">
+          <div class="row"><span>Database</span><span><code>knowtheshape_migrate_proof</code></span></div>
+          <div class="row"><span>Migrate path</span><span>drizzle-kit migrate · 0000–0003</span></div>
+          <div class="row"><span>observation_attestations</span><span class="chip ok">present</span></div>
+          <div class="row"><span>verification_checks_run_source_fk</span><span class="chip ok">present</span></div>
+          <div class="row"><span>Cross-source insert</span><span class="chip">rejected</span></div>
+          <div class="row"><span>Result</span><span class="chip ok">PRODUCT_MIGRATE_PASS=1</span></div>
+        </div>
+        <p class="footnote">Illustrative only. This assessment did not run migrate.</p>
+      </div>
+
+      <div class="screen" id="screen-c">
+        <div class="job-tag">Job 3 · Screen C · sample staging posture</div>
+        <h3>Staging would look like this<span class="sample">sample UI</span></h3>
+        <div class="mock-ui">
+          <div class="row"><span>App host</span><span>Managed Next.js (Vercel-class)</span></div>
+          <div class="row"><span>Database</span><span>Managed Postgres (Neon-class staging branch)</span></div>
+          <div class="row"><span>Env</span><span><code>DATABASE_URL</code> server-only · no publisher keys</span></div>
+          <div class="row"><span>Catalog content</span><span class="chip">sample + suspended curated · not restored</span></div>
+          <div class="row"><span>Authorization</span><span class="chip">Level 3 required · not granted by D-026</span></div>
+        </div>
+        <p class="footnote">Not a deploy. Public URL must not imply sources are live or verified (D-011).</p>
+      </div>
+    </section>
+
+    <section id="cloud">
+      <h2>Cloud architecture considerations (assessment only)</h2>
+      <p><strong>Fit for this stack.</strong> Next.js App Router + Drizzle + Postgres matches managed Next hosting plus managed Postgres better than a bare VPS for MVP scale (E7).</p>
+      <ul>
+        <li><strong>App.</strong> Vercel Hobby $0 or Pro $20/mo (E8). Commercial public product likely needs Pro. Preview deploys help PR review later.</li>
+        <li><strong>DB.</strong> Neon Free can host a staging project at $0 with scale-to-zero (E9). Cold starts are acceptable for early staging. Render free Postgres’s 30-day expiry (E10) is a poor default for a named staging residual.</li>
+        <li><strong>Workflow.</strong> Server-only <code>DATABASE_URL</code>. Migrate in a controlled job or one-off against staging, never against a laptop volume called “prod”. Health via app route + host logs. Backups matter once any curated evidence is restored (not now).</li>
+        <li><strong>Product constraints.</strong> BYOK stays. No credential custody. No proxy. Staging must keep sample/suspended labels. Deploy does not restore O1 sources.</li>
+        <li><strong>Estimate.</strong> Early staging often $0–$20/mo if Hobby+Neon Free or Pro+$0 Neon. This is an estimate from published list prices, not a quote.</li>
+      </ul>
+      <p>Do not create accounts or spend money from this proposal.</p>
+    </section>
+
+    <section id="experiments">
+      <h2>Experiments</h2>
+      <table>
+        <thead>
+          <tr><th>Tests</th><th>Who</th><th>What they do</th><th>Observed</th><th>Changes recommendation when</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>NM-H1</td><td>Operator / agent on go</td><td>Run product migrate verifier on proof DB</td><td>PASS line + constraints</td><td>Migrate fails → fix schema before any C</td></tr>
+          <tr><td>NM-H2</td><td>Later, if Experiment 1 resumes</td><td>Recruit with localhost vs staging URL</td><td>Show-rate / completion</td><td>Localhost suffices → delay paid hosting</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="decisions">
+      <h2>Open decisions for the owner</h2>
+      <div class="decision">
+        <p><strong>D1. Authorize Milestone B now?</strong></p>
+        <label><input type="radio" name="d1" value="authorize-b" /> Yes. Run local Postgres product migrate verification next.</label>
+        <label><input type="radio" name="d1" value="paper-c-first" /> No. Write a paper-only staging architecture memo first.</label>
+        <label><input type="radio" name="d1" value="catalog-d" /> Skip to further catalog UX (D) on sample data.</label>
+        <label><input type="radio" name="d1" value="hold" /> Hold. No next build yet.</label>
+        <p class="footnote">Agent recommendation. Authorize B. Reason. Closes the D-026 residual that blocks honest staging, costs $0, and matches Prove It Works on the real artifact.</p>
+      </div>
+      <div class="decision">
+        <p><strong>D2. After B passes, what is next?</strong></p>
+        <label><input type="radio" name="d2" value="level3-staging" /> Propose Level 3 staging deploy authorization (C).</label>
+        <label><input type="radio" name="d2" value="catalog-then-staging" /> Catalog work (D), then reconsider staging.</label>
+        <label><input type="radio" name="d2" value="restore-gate" /> Consider per-source restore authorization (separate from C).</label>
+        <p class="footnote">Agent recommendation. Level 3 staging proposal only after B VERIFIED. Restore stays its own gate under O1.</p>
+      </div>
+      <button type="button" class="copy" id="copy-choices">Copy my choices for chat</button>
+      <p class="meta" id="copy-status" aria-live="polite"></p>
+    </section>
+
+    <section id="governance">
+      <h2>Governance confirmation</h2>
+      <ul>
+        <li>No application code, schema, migrate run, deploy, restore, commit, push, or cloud account from this proposal task.</li>
+        <li>Decision log and living status not updated. Owner choice comes first.</li>
+        <li>Durable record for this milestone assessment is this HTML file. Product thesis remains <code>product-proposal.md</code>.</li>
+      </ul>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-choices");
+      var status = document.getElementById("copy-status");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var d1 = document.querySelector('input[name="d1"]:checked');
+        var d2 = document.querySelector('input[name="d2"]:checked');
+        var text =
+          "KnowTheShape next-milestone choices (2026-11-13)\\n" +
+          "D1: " + (d1 ? d1.value : "(none)") + "\\n" +
+          "D2: " + (d2 ? d2.value : "(none)");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            status.textContent = "Copied. Paste into chat.";
+          }).catch(function () {
+            status.textContent = text;
+          });
+        } else {
+          status.textContent = text;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
