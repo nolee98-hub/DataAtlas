@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { SAMPLE_EVALUATION_OBSERVATIONS } from "@/data/sample-evaluation-observations";
+import { SAMPLE_SOURCES } from "@/data/sample-sources";
 import { compareEvaluations } from "@/lib/evaluation/compare";
 import { evaluateFromObservation } from "@/lib/evaluation/evaluate";
 import { explainEvaluation } from "@/lib/evaluation/explain";
@@ -189,5 +191,28 @@ describe("explainEvaluation (E4)", () => {
     expect(explanation.unknownOrUntested.some((u) => /freshness/i.test(u))).toBe(
       true,
     );
+  });
+});
+
+describe("sample evaluation fixtures", () => {
+  it("gives every sample source at least one illustrative observation", () => {
+    const covered = new Set(
+      SAMPLE_EVALUATION_OBSERVATIONS.map((obs) => obs.sourceId),
+    );
+    for (const source of SAMPLE_SOURCES) {
+      expect(covered.has(source.id), source.id).toBe(true);
+    }
+  });
+
+  it("scores the four previously uncovered samples without a live host", () => {
+    const ids = ["ID-COM-023", "TH-CLI-006", "PH-PUB-011", "MY-BIZ-004"];
+    for (const id of ids) {
+      const obs = SAMPLE_EVALUATION_OBSERVATIONS.find((row) => row.sourceId === id);
+      expect(obs, id).toBeDefined();
+      expect(obs!.targetUrl).toMatch(/^https:\/\/api\.sample-data\.test\//);
+      const result = evaluateFromObservation(obs!);
+      expect(result.sourceId).toBe(id);
+      expect(result.overallStatus).not.toBe("NOT_TESTED");
+    }
   });
 });

@@ -199,7 +199,7 @@ export const SAMPLE_SOURCES: SourceRecord[] = [
     evalRequiredParams:
       "Partner credential + category filters (illustrative).",
     evalFreshnessEvidence: "Daily claim is a marketing label only.",
-    evalLastChecked: "Sample label · not checked.",
+    evalLastChecked: "Sample label · 2026-11-12 (illustrative fixture, not a live re-probe).",
     knownFailure: "Assuming commercial docs imply a tested first call.",
     connectionGuide:
       "1) Request a partner credential from the publisher. 2) Confirm commercial reuse terms. 3) Run a local smoke call yourself.",
@@ -236,7 +236,7 @@ export const SAMPLE_SOURCES: SourceRecord[] = [
     evalRequiredParams: "Province / station code (illustrative).",
     evalFreshnessEvidence:
       "“Hourly” is a sample label — no observation timestamp verified.",
-    evalLastChecked: "Sample label · not checked.",
+    evalLastChecked: "Sample label · 2026-11-12 (illustrative fixture, not a live re-probe).",
     knownFailure:
       "Trusting freshness copy without reading observation time fields.",
     connectionGuide:
@@ -275,7 +275,7 @@ export const SAMPLE_SOURCES: SourceRecord[] = [
     evalRequiredParams: "API key + release version (illustrative).",
     evalFreshnessEvidence:
       "Versioned release tag on docs — not downloaded here.",
-    evalLastChecked: "Sample label · not checked.",
+    evalLastChecked: "Sample label · 2026-11-12 (illustrative fixture, not a live re-probe).",
     knownFailure:
       "Pinning “latest” without recording the version used in production.",
     connectionGuide:
@@ -311,7 +311,7 @@ export const SAMPLE_SOURCES: SourceRecord[] = [
     evalFormatCheck: "Unknown.",
     evalRequiredParams: "Commercial key + company identifier (illustrative).",
     evalFreshnessEvidence: "“Daily” is a sample price-card claim only.",
-    evalLastChecked: "Sample label · not checked.",
+    evalLastChecked: "Sample label · 2026-11-12 (illustrative fixture, not a live re-probe).",
     knownFailure:
       "Building on list price before a successful authenticated lookup.",
     connectionGuide:

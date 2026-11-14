@@ -1,3 +1,4 @@
+import { evaluationSectionTitle } from "@/lib/decision-profile";
 import type { StoredEvaluationRun } from "@/lib/evaluation-repository";
 
 const DIM_LABELS: Record<string, string> = {
@@ -27,8 +28,6 @@ export function EvaluationPanel({
     evalFormatCheck: string;
     evalRequiredParams: string;
     evalFreshnessEvidence: string;
-    evalLastChecked: string;
-    knownFailure: string;
   };
 }) {
   const latest = runs[runs.length - 1];
@@ -39,7 +38,8 @@ export function EvaluationPanel({
         <h4>Access Evaluation · no evidence run</h4>
         <p style={{ fontSize: 12, margin: 0 }}>
           No evaluation_runs row yet. Statuses remain NOT_TESTED until evidence
-          is recorded. Catalog copy below is illustrative only.
+          is recorded. Catalog copy below is illustrative only. Known failure and
+          evidence dates live in Decide before you connect.
         </p>
         {fallbackNotes ? (
           <div style={{ marginTop: 10 }}>
@@ -74,7 +74,7 @@ export function EvaluationPanel({
   return (
     <>
       <div className="detail-box">
-        <h4>Access Evaluation · evidence-backed</h4>
+        <h4>{evaluationSectionTitle(recordKind)}</h4>
         <div className="meta" style={{ marginBottom: 10 }}>
           <span className="sample-tag">{recordKind} evidence</span>
           <span className="tag">Rule {result.ruleVersion}</span>

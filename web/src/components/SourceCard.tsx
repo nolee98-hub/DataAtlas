@@ -1,4 +1,8 @@
 import Link from "next/link";
+import {
+  decisionFields,
+  type DecisionField,
+} from "@/lib/decision-profile";
 import type { CatalogSourceView } from "@/lib/types";
 import {
   ledgerAppSuccessChip,
@@ -24,6 +28,12 @@ function successClass(text: string) {
   return /Fail|Partial|Unknown|No ledger|NOT_TESTED/i.test(text)
     ? "eval-warn"
     : "eval-ok";
+}
+
+function toneClass(tone: DecisionField["tone"]) {
+  if (tone === "warn") return "eval-warn";
+  if (tone === "ok") return "eval-ok";
+  return undefined;
 }
 
 export function SourceCard({ source }: { source: CatalogSourceView }) {
@@ -78,6 +88,12 @@ export function SourceCard({ source }: { source: CatalogSourceView }) {
             <span className="eval-k">Checked</span>
             <b>{checked}</b>
           </div>
+          {decisionFields(source, "card").map((field) => (
+            <div className="eval-line" key={field.id}>
+              <span className="eval-k">{field.label}</span>
+              <b className={toneClass(field.tone)}>{field.value}</b>
+            </div>
+          ))}
         </div>
         <div className="provider">
           {source.provider} · {source.id}

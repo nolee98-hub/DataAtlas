@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { EvaluationPanel } from "@/components/EvaluationPanel";
 import { VerificationPanel } from "@/components/VerificationPanel";
+import {
+  decisionFields,
+  type DecisionField,
+} from "@/lib/decision-profile";
 import { isVerificationSuspended, publicLabel } from "@/lib/catalog";
 import {
   getCatalogSource,
@@ -13,6 +17,12 @@ import {
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ id: string }>;
+
+function toneClass(tone: DecisionField["tone"]) {
+  if (tone === "warn") return "eval-warn";
+  if (tone === "ok") return "eval-ok";
+  return undefined;
+}
 
 export default async function SourceDetailPage({
   params,
@@ -76,18 +86,23 @@ export default async function SourceDetailPage({
           />
         )}
 
-        <EvaluationPanel
-          runs={evaluationRuns}
-          fallbackNotes={{
-            evalHttpNote: source.evalHttpNote,
-            evalAppSuccess: source.evalAppSuccess,
-            evalFormatCheck: source.evalFormatCheck,
-            evalRequiredParams: source.evalRequiredParams,
-            evalFreshnessEvidence: source.evalFreshnessEvidence,
-            evalLastChecked: source.evalLastChecked,
-            knownFailure: source.knownFailure,
-          }}
-        />
+        <div className="detail-box decide-box">
+          <h4>Decide before you connect</h4>
+          {decisionFields(source, "detail").map((field) => (
+            <div className="detail-row" key={field.id}>
+              <span>{field.label}</span>
+              <b className={toneClass(field.tone)}>
+                {field.href ? (
+                  <a href={field.href} target="_blank" rel="noopener">
+                    {field.value}
+                  </a>
+                ) : (
+                  field.value
+                )}
+              </b>
+            </div>
+          ))}
+        </div>
 
         <div className="detail-box">
           <h4>Connection Guidance · thin</h4>
@@ -115,10 +130,6 @@ export default async function SourceDetailPage({
             <b>{source.auth}</b>
           </div>
           <div className="detail-row">
-            <span>Coverage</span>
-            <b>{source.coverage}</b>
-          </div>
-          <div className="detail-row">
             <span>Freshness</span>
             <b>{source.freshness}</b>
           </div>
@@ -127,6 +138,17 @@ export default async function SourceDetailPage({
             <b>{source.format}</b>
           </div>
         </div>
+
+        <EvaluationPanel
+          runs={evaluationRuns}
+          fallbackNotes={{
+            evalHttpNote: source.evalHttpNote,
+            evalAppSuccess: source.evalAppSuccess,
+            evalFormatCheck: source.evalFormatCheck,
+            evalRequiredParams: source.evalRequiredParams,
+            evalFreshnessEvidence: source.evalFreshnessEvidence,
+          }}
+        />
 
         <div className="detail-box">
           <h4>

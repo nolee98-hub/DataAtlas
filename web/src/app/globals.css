@@ -540,6 +540,20 @@ button {
   color: #87938b;
 }
 
+.decide-box .detail-row span:first-child {
+  flex-shrink: 0;
+}
+
+.decide-box .detail-row b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.decide-box a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .code {
   font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
   background: #f4f7f4;
