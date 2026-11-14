@@ -52,3 +52,9 @@
 ## Operating principle
 
 Build the approved MVP. Do not claim demand. Do not invent verification. Prefer reversible increments with tests.
+
+## Recorded research (not decisions)
+
+- 2026-11-14 competitor set: [competitor-analysis.md](./competitor-analysis.md).
+- 2026-11-14 growth loops: [growth-loops-2026-11-14.md](./growth-loops-2026-11-14.md). Primary candidate is a usage loop on the shortlist. It is not operable until a public URL exists (D-028) and forwarding is actually observed. No loop coefficient.
+- 2026-11-14 research vs app: [research-vs-app-gaps-2026-11-14.md](./research-vs-app-gaps-2026-11-14.md). Decision fields are on the shortlist and detail. Sample evaluation headings say sample fixture. Do not build growth, MCP, or accounts next.
