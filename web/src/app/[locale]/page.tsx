@@ -6,7 +6,7 @@ import { fill, getMessages } from "@/i18n/messages";
 import { isLocale, localePath } from "@/i18n/locales";
 import { isVerificationSuspended, searchSources } from "@/lib/catalog";
 import { listCatalogSources } from "@/lib/catalog-service";
-import type { AccessModel } from "@/lib/types";
+import { parseAccessModels } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +56,7 @@ export default async function HomePage({
   const q = one(sp.q);
   const regions = many(sp.region);
   const categories = many(sp.category);
-  const access = many(sp.access) as AccessModel[];
+  const access = parseAccessModels(many(sp.access));
 
   const { sources, source: catalogOrigin } = await listCatalogSources();
   const { results, total } = searchSources(sources, {
