@@ -1,0 +1,24 @@
+---
+description: Source collection order. Official docs and pinned evidence first. Reverse engineering only after no official API and an owner-named source.
+alwaysApply: true
+---
+
+# Source collection
+
+Owner operating rule, 2026-11-15. Follow this before you add the next Asia source. This file is not a decision-log number.
+
+## Order
+
+1. Find the official documents first. Look for the official API docs, the developer guide, the data dictionary, and the licence terms.
+2. Pin the evidence before you judge access. Record the official URL, the document version or date, the supported endpoints, the authentication method, the parameters, the format, and the limits.
+3. Choose the access method from those documents. Official documents are the default basis. Do not assume the source needs reverse engineering.
+4. Consider reverse engineering only after both of these are true. You have confirmed that no official API exists. The owner has named that source.
+5. Keep collection separate from verification. Reading documents is not a publisher probe. A sentence in a document is not proof that the endpoint works.
+
+## Failure
+
+HK-MTR-NEXTTRAIN already has an official dataset page at `https://data.gov.hk/en-data/dataset/mtr-data2-nexttrain-data` and a documented `getSchedule.php` endpoint. Starting from a traffic capture, or treating that page as proof the endpoint works today, breaks this rule. Record the URL, the date you read it, the endpoint, the auth note, the parameters, the format, and the licence URL. Leave availability unknown until the owner authorizes a separate probe.
+
+## Still in force
+
+BYOK. No proxy. No key custody. Do not claim a source is live, verified, or available unless a separate authorized check supports that claim. Do not publish the other suspended Hong Kong sources under this rule.
