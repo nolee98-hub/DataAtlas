@@ -139,12 +139,12 @@ describe("decisionFields", () => {
       "docsClarity",
       "licence",
       "coverage",
-      "evidence",
     ]);
     for (const field of fields) {
       expect(field).not.toHaveProperty("href");
     }
     expect(byId(fields, "licence")?.value).toBe("See publisher terms");
+    expect(byId(fields, "evidence")).toBeUndefined();
   });
 
   it("rejects non-http docs and licence urls as href", () => {
@@ -273,7 +273,6 @@ describe("decisionFields", () => {
       "docsClarity",
       "licence",
       "coverage",
-      "evidence",
       "appSuccess",
       "format",
     ]);

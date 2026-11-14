@@ -141,7 +141,8 @@ const FIELD_SPECS: readonly FieldSpec[] = [
   {
     id: "evidence",
     label: "Evidence",
-    surfaces: ["card", "detail"],
+    // Card already shows Checked from the ledger strip; keep Evidence on detail only.
+    surfaces: ["detail"],
     build: evidenceField,
   },
   {
