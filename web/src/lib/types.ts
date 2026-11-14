@@ -13,6 +13,15 @@ export {
 export const AccessModelSchema = z.enum(["Open", "Key", "Commercial"]);
 export type AccessModel = z.infer<typeof AccessModelSchema>;
 
+export function parseAccessModels(raw: string[]): AccessModel[] {
+  const out: AccessModel[] = [];
+  for (const value of raw) {
+    const parsed = AccessModelSchema.safeParse(value);
+    if (parsed.success) out.push(parsed.data);
+  }
+  return out;
+}
+
 export const SourceRecordSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
