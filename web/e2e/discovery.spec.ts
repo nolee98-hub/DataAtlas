@@ -24,7 +24,7 @@ test.describe("Discovery Bridge Access Evaluation", () => {
       page.getByRole("heading", { name: "Arrival and Departure Board Feed" }),
     ).toBeVisible();
     await expect(
-      page.getByText("Access Evaluation · evidence-backed"),
+      page.getByText("Access Evaluation · sample fixture"),
     ).toBeVisible();
     await expect(page.getByText("Why this status")).toBeVisible();
     await expect(page.getByText(/Unknown or untested|Overall /i).first()).toBeVisible();
@@ -39,7 +39,7 @@ test.describe("Discovery Bridge Access Evaluation", () => {
     page,
   }) => {
     await page.goto("/sources/HK-MOB-002");
-    await expect(page.getByText("Access Evaluation · evidence-backed")).toBeVisible();
+    await expect(page.getByText("Access Evaluation · sample fixture")).toBeVisible();
     await expect(page.getByText(/Application success/i).first()).toBeVisible();
     await expect(page.getByText(/Reproducibility · prior runs/i)).toBeVisible();
     await expect(page.getByText(/application:/i).first()).toBeVisible();

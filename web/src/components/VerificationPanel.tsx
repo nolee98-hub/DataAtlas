@@ -1,5 +1,6 @@
 import type { InferSelectModel } from "drizzle-orm";
 import type { verificationChecks } from "@/db/schema";
+import { evaluationSectionTitle } from "@/lib/decision-profile";
 import {
   selectRepresentativeCheck,
   type CheckForTrust,
@@ -53,7 +54,7 @@ export function VerificationPanel({
 
   return (
     <div className="detail-box">
-      <h4>Access Evaluation · evidence-backed</h4>
+      <h4>{evaluationSectionTitle("curated")}</h4>
       {verificationSuspended ? (
         <>
           <p style={{ fontSize: 12, margin: "0 0 8px" }}>
