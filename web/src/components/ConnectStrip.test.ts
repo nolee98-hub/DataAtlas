@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ConnectStrip } from "@/components/ConnectStrip";
 import { SourceDetailSections } from "@/components/SourceDetailSections";
+import type { Locale } from "@/i18n/locales";
+import { getMessages } from "@/i18n/messages";
 import { buildConnectStrip } from "@/lib/connect-strip";
 import type { CatalogSourceView } from "@/lib/types";
 
@@ -48,18 +50,25 @@ function source(
   };
 }
 
-function stripHtml(record: CatalogSourceView = source()) {
+function stripHtml(
+  record: CatalogSourceView = source(),
+  locale: Locale = "en",
+) {
   return renderToStaticMarkup(
-    createElement(ConnectStrip, { model: buildConnectStrip(record) }),
+    createElement(ConnectStrip, {
+      model: buildConnectStrip(record),
+      labels: getMessages(locale).detail,
+    }),
   );
 }
 
-function pageHtml(record: CatalogSourceView) {
+function pageHtml(record: CatalogSourceView, locale: Locale = "en") {
   return renderToStaticMarkup(
     createElement(SourceDetailSections, {
       source: record,
       checks: [],
       evaluationRuns: [],
+      messages: getMessages(locale),
     }),
   );
 }
@@ -157,6 +166,23 @@ describe("ConnectStrip", () => {
     expect(html).not.toContain('href="https:');
     expect(html).toContain("GET");
     expect(html).toContain("Unknown");
+  });
+
+  it("keeps the endpoint and parameter names when the chrome is Japanese", () => {
+    const html = stripHtml(source(), "ja");
+    const ja = getMessages("ja").detail;
+
+    expect(html).toContain(ja.startRequest);
+    expect(html).not.toContain("Start a request");
+    expect(html).toContain(
+      "https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php",
+    );
+    expect(html).toContain("line=AEL");
+    expect(html).toContain("sta=HOK");
+    expect(paramRow(html, "line")).toContain("AEL");
+    expect(html).toContain("No key");
+    expect(html).toContain("REST · JSON");
+    expect(paramRow(html, "line")).toContain(ja.requiredSuffix.trim());
   });
 });
 

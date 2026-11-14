@@ -2,12 +2,14 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { VerificationPanel } from "@/components/VerificationPanel";
+import { getMessages } from "@/i18n/messages";
 
 function panelHtml() {
   return renderToStaticMarkup(
     createElement(VerificationPanel, {
       trustStatus: "OBSERVED",
       checks: [],
+      labels: getMessages("en").detail,
     }),
   );
 }

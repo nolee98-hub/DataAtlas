@@ -22,7 +22,7 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 14px/1.5 var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font: 14px/1.5 var(--font-sans), "Segoe UI", "PingFang HK", "Hiragino Sans", "Yu Gothic UI", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
 }
 
 a {
@@ -154,6 +154,30 @@ button {
   border: 1px solid #f0dfb9;
   padding: 7px 10px;
   border-radius: 20px;
+}
+
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lang-switch select {
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  max-width: 12rem;
+}
+
+.lang-switch select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 
 .content {
@@ -615,7 +639,11 @@ button {
     padding: 30px 24px;
   }
   .topbar {
-    padding: 0 24px;
+    height: auto;
+    min-height: 72px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 24px;
   }
 }
 

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { SourceDetailSections } from "@/components/SourceDetailSections";
+import { getMessages } from "@/i18n/messages";
+import { isLocale, localePath } from "@/i18n/locales";
 import { publicLabel } from "@/lib/catalog";
 import {
   getCatalogSource,
@@ -11,23 +13,21 @@ import {
 
 export const dynamic = "force-dynamic";
 
-type Params = Promise<{ id: string }>;
+type Params = Promise<{ locale: string; id: string }>;
 
-export default async function SourceDetailPage({
-  params,
-}: {
-  params: Params;
-}) {
-  const { id } = await params;
+export default async function SourceDetailPage({ params }: { params: Params }) {
+  const { locale: raw, id } = await params;
+  if (!isLocale(raw)) notFound();
+  const messages = getMessages(raw);
   const { source } = await getCatalogSource(id);
   if (!source) notFound();
   const evaluationRuns = await getSourceEvaluations(id);
   const checks = await getSourceVerificationChecks(id);
   return (
-    <AppShell crumb={source.name}>
+    <AppShell crumb={source.name} locale={raw} messages={messages}>
       <div className="detail">
-        <Link className="back-link" href="/">
-          ← Back to shortlist
+        <Link className="back-link" href={localePath(raw, "/")}>
+          {messages.detail.back}
         </Link>
         <div
           className="api-icon"
@@ -40,7 +40,7 @@ export default async function SourceDetailPage({
           <span className="tag">{source.country}</span>
           <span className="tag">{source.category}</span>
           <span className="sample-tag">
-            {publicLabel(source, source.trustStatus)}
+            {publicLabel(source, source.trustStatus, messages.status)}
           </span>
         </div>
         <p style={{ color: "var(--muted)", marginTop: 10 }}>{source.description}</p>
@@ -48,6 +48,7 @@ export default async function SourceDetailPage({
           source={source}
           checks={checks}
           evaluationRuns={evaluationRuns}
+          messages={messages}
         />
       </div>
     </AppShell>

@@ -4,7 +4,7 @@ test.describe("Discovery Bridge Access Evaluation", () => {
   test("search → detail shows Access Evaluation and connection guidance from DB", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/en");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Evaluate a source before you connect",
     );
@@ -38,7 +38,7 @@ test.describe("Discovery Bridge Access Evaluation", () => {
   test("detail explains HTTP vs application for a failing sample run", async ({
     page,
   }) => {
-    await page.goto("/sources/HK-MOB-002");
+    await page.goto("/en/sources/HK-MOB-002");
     await expect(page.getByText("Access Evaluation · sample fixture")).toBeVisible();
     await expect(page.getByText(/Application success/i).first()).toBeVisible();
     await expect(page.getByText(/Reproducibility · prior runs/i)).toBeVisible();

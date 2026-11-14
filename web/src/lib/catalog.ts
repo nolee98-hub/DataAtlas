@@ -85,18 +85,37 @@ export function isVerificationSuspended(s: SourceRecord): boolean {
   return Boolean(s.verificationSuspendedAt);
 }
 
+export type PublicStatusLabels = {
+  sample: string;
+  suspended: string;
+  verified: string;
+  stale: string;
+  observed: string;
+  unpublished: string;
+};
+
+const ENGLISH_STATUS: PublicStatusLabels = {
+  sample: "Sample listing",
+  suspended: "Verification suspended",
+  verified: "Verified",
+  stale: "Stale",
+  observed: "Observed",
+  unpublished: "Unpublished",
+};
+
 export function publicLabel(
   s: SourceRecord,
   trustStatus?: TrustStatus,
+  labels: PublicStatusLabels = ENGLISH_STATUS,
 ): string {
-  if (s.recordKind === "sample") return "Sample listing";
+  if (s.recordKind === "sample") return labels.sample;
   // O1 Shape B — never present a Verified claim while suspended.
-  if (isVerificationSuspended(s)) return "Verification suspended";
+  if (isVerificationSuspended(s)) return labels.suspended;
   const trust = trustStatus ?? "UNPUBLISHED";
-  if (trust === "VERIFIED") return "Verified";
-  if (trust === "STALE") return "Stale";
-  if (trust === "OBSERVED") return "Observed";
-  return "Unpublished";
+  if (trust === "VERIFIED") return labels.verified;
+  if (trust === "STALE") return labels.stale;
+  if (trust === "OBSERVED") return labels.observed;
+  return labels.unpublished;
 }
 
 /** Public discovery list: samples + published VERIFIED only (O3 D2 list side). */
