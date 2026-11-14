@@ -585,7 +585,8 @@ button {
   .brand-name,
   .brand-sub,
   .nav-label,
-  .nav a span:not(.ico) {
+  .nav a span:not(.ico),
+  .nav > span > span:not(.ico) {
     display: none;
   }
   .content {
