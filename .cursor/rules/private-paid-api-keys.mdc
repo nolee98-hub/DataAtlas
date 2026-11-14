@@ -1,0 +1,13 @@
+---
+description: Personal paid API keys must never be committed to GitHub
+alwaysApply: true
+---
+
+# Private paid API keys
+
+Lee666 preference. Applies to AI provider keys, agent runtime keys, model keys, and any other billed personal credentials.
+
+- Put real values only in gitignored files such as `.env` or `.env.local`.
+- Never write a real key into tracked source, docs, fixtures, workflows, commit messages, or PR bodies.
+- Tracked examples may name the variable with an empty or clearly fake placeholder only.
+- If a real key was ever committed, rotate it at the provider. Do not treat a later delete as enough.
