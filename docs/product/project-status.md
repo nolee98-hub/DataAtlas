@@ -1,8 +1,8 @@
 # Project status — KnowTheShape
 
-**Reviewed:** 2026-11-14 (D-027 Milestone B product migrate **PASS** on `knowtheshape_migrate_proof`)  
+**Reviewed:** 2026-11-14 (D-027 PASS; Staging C **deferred** by D-028 until formal publication)  
 **Kind:** Living status snapshot. Does **not** invent demand. Experiment 1 remains unvalidated.  
-**Authority:** [decision-log.md](./decision-log.md) · [phase1-approval-2026-11-12.md](./phase1-approval-2026-11-12.md) · [increment4-final-acceptance-2026-11-13.md](./increment4-final-acceptance-2026-11-13.md) · [postgres-product-migrate-authorization-2026-11-14.md](./postgres-product-migrate-authorization-2026-11-14.md) · [validation-plan.md](./validation-plan.md)
+**Authority:** [decision-log.md](./decision-log.md) · [phase1-approval-2026-11-12.md](./phase1-approval-2026-11-12.md) · [increment4-final-acceptance-2026-11-13.md](./increment4-final-acceptance-2026-11-13.md) · [postgres-product-migrate-authorization-2026-11-14.md](./postgres-product-migrate-authorization-2026-11-14.md) · [validation-plan.md](./validation-plan.md) · [next-milestone-proposal-2026-11-14.md](./next-milestone-proposal-2026-11-14.md)
 
 ## One-line state
 
@@ -33,9 +33,10 @@
 1. **Done (Increment 1–3):** scaffold, DB catalog, Access Evaluation reliability.  
 2. **Accepted (Increment 4, D-026):** Trust ledger; attestation + publish gate; O1 Shape B suspension of five HK curated sources; D2 STALE detail; ledger Discover chips; conditions closure including secret gate and `?auth=` query fix. Residuals remain (below).  
 3. **PostgreSQL evidence (do not conflate):** PGlite composite FK capability **PASS**; owner-provided PostgreSQL 18.7 isolated composite-FK probe **PASS** (`PROBE_EXIT=0`, probe tables only, 2026-11-13); full PostgreSQL product migrations `0000`–`0003` on `knowtheshape_migrate_proof` **PASS** (D-027, 2026-11-14, `pg_constraint` + negative tests). Probe PASS is still not a substitute for product migrate. This proof is local PostgreSQL 18.7 only, not staging/production.  
-4. **D-027 Milestone B:** **PASS**. Does **not** authorize Milestone C (staging), restore/publish, or deploy.  
-5. **Not authorized by D-026 / D-027:** publisher restore, source publication, production deploy, cloud provisioning, or production database changes.  
-6. Do **not** recruit for Experiment 1 unless the owner resumes it. Do **not** add accounts, payments, MCP, or proxy without a new approval.
+4. **D-027 Milestone B:** **PASS**. Independent review: [../superpowers/reviews/2026-11-14-d027-evidence-review.md](../superpowers/reviews/2026-11-14-d027-evidence-review.md) (**PASS WITH CONDITIONS**). Does **not** authorize Milestone C (staging), restore/publish, or deploy.  
+5. **Staging C:** **Deferred (D-028, 2026-11-14)** until the owner starts formal publication. Working surface is local `web/` only. Do not create Vercel, Neon, Railway, or Render projects. Record: [staging-c-deferral-2026-11-14.md](./staging-c-deferral-2026-11-14.md). Earlier proposal and Buy notes stay as research, not permission: [next-milestone-proposal-2026-11-14.md](./next-milestone-proposal-2026-11-14.md), [staging-host-options-2026-11-14.md](./staging-host-options-2026-11-14.md), [staging-buy-verification-2026-11-14.md](./staging-buy-verification-2026-11-14.md). Experiment 1 remains **0/10 Deferred** (D-024).  
+6. **Not authorized by D-026 / D-027:** publisher restore, source publication, production deploy, cloud provisioning, or production database changes.  
+7. Do **not** recruit for Experiment 1 unless the owner resumes it. Do **not** add accounts, payments, MCP, or proxy without a new approval.
 
 ## Owner approvals still open
 

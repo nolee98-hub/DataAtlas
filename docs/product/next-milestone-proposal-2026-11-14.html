@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KnowTheShape — Next milestone (2026-11-14)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a2332;
+      --muted: #5a6578;
+      --paper: #f3f0e8;
+      --panel: #fffdf8;
+      --line: #c9c2b4;
+      --sea: #0f6b6b;
+      --sea-soft: #d7efef;
+      --warn: #8a4b12;
+      --warn-soft: #f3e2cf;
+      --grid: rgba(26, 35, 50, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 1.05rem/1.55 "IBM Plex Sans", system-ui, sans-serif;
+      background:
+        linear-gradient(180deg, #e8efe8 0%, transparent 14rem),
+        repeating-linear-gradient(0deg, transparent, transparent 23px, var(--grid) 24px),
+        var(--paper);
+    }
+    .wrap { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+    h1 { font-family: "IBM Plex Serif", Georgia, serif; font-size: clamp(1.9rem, 4vw, 2.5rem); margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+    h2 { font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.35rem; margin: 2rem 0 0.6rem; }
+    .meta { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--muted); }
+    .lede { color: var(--muted); max-width: 38rem; }
+    .rec {
+      border: 2px solid var(--sea);
+      background: var(--panel);
+      padding: 1rem 1.1rem;
+      margin: 1.25rem 0;
+    }
+    .badge { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; border: 1px solid var(--line); padding: 0.2rem 0.45rem; margin: 0 0.35rem 0.35rem 0; background: var(--panel); }
+    .badge.ok { background: var(--sea-soft); border-color: var(--sea); color: var(--sea); }
+    .badge.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--panel); margin: 0.75rem 0 1rem; }
+    th, td { border: 1px solid var(--line); padding: 0.45rem 0.55rem; text-align: left; vertical-align: top; }
+    th { background: #ebe6db; }
+    ul { padding-left: 1.2rem; }
+    .decision { border: 1px solid var(--line); background: var(--panel); padding: 0.9rem; margin: 0.75rem 0; }
+    label { display: block; margin: 0.35rem 0; cursor: pointer; }
+    button {
+      margin-top: 0.6rem;
+      background: var(--ink);
+      color: var(--paper);
+      border: 0;
+      padding: 0.5rem 0.85rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+    .sample { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; color: var(--warn); border: 1px dashed var(--warn); padding: 0.05rem 0.3rem; }
+    a { color: var(--sea); }
+    .footnote { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="meta">2026-11-14 · Historical draft · D-028 deferred Staging C until formal publication</p>
+    <h1>KnowTheShape</h1>
+    <p class="lede">D-027 product migrate is PASS. Pick the next milestone without treating hosting as demand proof.</p>
+    <div>
+      <span class="badge ok">D-027 PASS</span>
+      <span class="badge ok">Review PASS WITH CONDITIONS</span>
+      <span class="badge warn">Experiment 1 · 0/10 Deferred</span>
+      <span class="badge warn">D-028 · C deferred</span>
+    </div>
+
+    <div class="rec">
+      <h2 style="margin-top:0;font-size:1.1rem;">Owner outcome</h2>
+      <p><strong>D-028 defers Staging C</strong> until formal publication. Local web only. The text below is the earlier recommendation, kept so the draft stays readable. It is not permission to deploy.</p>
+      <p class="footnote">Full write-up. <a href="./next-milestone-proposal-2026-11-14.md">next-milestone-proposal-2026-11-14.md</a></p>
+    </div>
+
+    <h2>Jobs map</h2>
+    <table>
+      <thead><tr><th>Job</th><th>Screen</th><th>Question</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>1. Confirm D-027 standing</td><td>Badges + review link</td><td>Is migrate closed?</td><td>Read review</td></tr>
+        <tr><td>2. Compare C / D / E</td><td>Matrix</td><td>What learning or reachability do I need next?</td><td>Pick route</td></tr>
+        <tr><td>3. Lock the owner decision</td><td>Decide</td><td>Authorize C or resume Experiment 1?</td><td>Copy choice</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Compare</h2>
+    <table>
+      <thead><tr><th>Option</th><th>Proves</th><th>Does not prove</th><th>Auth</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C Staging</strong></td><td>Always-on demo</td><td>H01/H02</td><td>Level 3</td></tr>
+        <tr><td><strong>D Experiment 1</strong></td><td>Demand behaviour</td><td>Hosting durability</td><td>Owner resume</td></tr>
+        <tr><td><strong>E Hardening</strong></td><td>Local polish</td><td>Demand or hosting</td><td>Usually D-014</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Preview · staging posture <span class="sample">sample</span></h2>
+    <table>
+      <tr><td>App</td><td>Managed Next.js host</td></tr>
+      <tr><td>DB</td><td>Managed Postgres · product migrate path</td></tr>
+      <tr><td>Content</td><td>Sample + O1 suspended · not restored</td></tr>
+      <tr><td>Secrets</td><td>Server-only · no publisher keys</td></tr>
+    </table>
+
+    <h2 id="decide">Decide</h2>
+    <div class="decision">
+      <p><strong>Next formal step</strong></p>
+      <label><input type="radio" name="next" value="authorize-c" /> Authorize Level 3 Staging (C), sample/suspended only.</label>
+      <label><input type="radio" name="next" value="resume-e1" /> Resume Experiment 1 on localhost first (D).</label>
+      <label><input type="radio" name="next" value="harden-e" /> Hardening only (E).</label>
+      <label><input type="radio" name="next" value="hold" /> Hold.</label>
+      <button type="button" id="copy">Copy my choice for chat</button>
+      <p class="meta" id="status" aria-live="polite"></p>
+    </div>
+    <p class="footnote">This page does not record an owner decision. Paste into chat to decide.</p>
+  </div>
+  <script>
+    document.getElementById("copy").addEventListener("click", function () {
+      var el = document.querySelector('input[name="next"]:checked');
+      var text = "KnowTheShape next-milestone choice (2026-11-14)\\n" + (el ? el.value : "(none)");
+      var status = document.getElementById("status");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { status.textContent = "Copied."; });
+      } else {
+        status.textContent = text;
+      }
+    });
+  </script>
+</body>
+</html>

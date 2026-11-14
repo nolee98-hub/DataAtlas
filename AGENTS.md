@@ -13,7 +13,21 @@ Read these files before changing product behaviour:
 - `docs/experiments/experiment-1-kit.md` — interview script and blank score sheet. Preserved for later; 0/10 deferred.
 - `docs/research/owner-context-2026-11-07.md` — owner context note and what was filed from it.
 
-Current stage: **Phase 1 MVP engineering** (amended D-014, 2026-11-12). Approval record: `docs/product/phase1-approval-2026-11-12.md`. MVP direction: **B Access-first Evaluation** (primary), **thin C Connection Guidance**, **A General Directory** (secondary). Build surface: `web/` Next.js app (D-013 stack). Keep `prototype/index.html` as reference. Experiment 1 remains **0/10 deferred** (D-024) — do not recruit unless the owner resumes it; do not treat engineering as demand proof. H01/H02 stay at existing evidence status. Living status: `docs/product/project-status.md`. Out of current approval: accounts, payments, MCP runtime, proxy, invented verification. Hong Kong remains the initial exploration market (D-022). R-009 remains a recommendation only.
+Current stage: **Phase 1 MVP engineering** (amended D-014, 2026-11-12). Approval record: `docs/product/phase1-approval-2026-11-12.md`. MVP direction: **B Access-first Evaluation** (primary), **thin C Connection Guidance**, **A General Directory** (secondary). Build surface: local `web/` Next.js app (D-013 stack). Keep `prototype/index.html` as reference. **D-028 (2026-11-14):** Staging C is deferred until the owner starts formal publication. Do not provision Vercel, Neon, Railway, or Render. Experiment 1 remains **0/10 deferred** (D-024) — do not recruit unless the owner resumes it; do not treat engineering as demand proof. H01/H02 stay at existing evidence status. Living status: `docs/product/project-status.md`. Out of current approval: accounts, payments, MCP runtime, proxy, invented verification. Hong Kong remains the initial exploration market (D-022). R-009 remains a recommendation only.
+
+**Repository identity (2026-11-14, `/start-here`).** This folder is the KnowTheShape product repository. Git toplevel: `universal-data-marketplace`. Remote: `https://github.com/nolee98-hub/DataAtlas.git`. On that date `main` was ahead of `origin/main` by 1 (`b90d942`) and the remote had no newer commits. Fetch found nothing to pull. Include this paragraph in the next commit.
+
+## Product shape (2026-11-14)
+
+Read this before any `app-lifecycle` stage. The lifecycle defaults assume organizations, Clerk, and billing. Those defaults are reopened here.
+
+- **Workspace model:** none. There is no member workspace and no identity provider. D-014 keeps accounts out of this approval. The organization default does not apply.
+- **Billing:** none (D-010). No pricing page, no plan limits, no payment provider.
+- **Anonymous public:** the catalog is public. Visitors do not get accounts or anonymous-user tokens. There is no member home. Discover stays at `/`.
+- **Embedded agents:** no. MCP runtime is not approved (D-015, D-014).
+- **Publish:** deferred (D-028) until the owner starts formal publication. No hosted app until then.
+
+Skipped because of this shape: identity-provider setup, sign-in, workspace isolation, authenticated browser proof, a second role, plan limits, and production billing keys. Legal pages are still required before the first stranger is asked for anything, and that waits with publication.
 
 ## Product guardrails
 
