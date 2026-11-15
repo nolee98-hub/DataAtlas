@@ -47,6 +47,7 @@ export const ja: Messages = {
     filtersRegion: "地域",
     filtersCategory: "データの分類",
     filtersAccess: "アクセス方式",
+    filtersToggle: "絞り込み",
     applyFilters: "絞り込みを適用",
     resultsOne: "{n} 件",
     resultsMany: "{n} 件",
@@ -74,6 +75,14 @@ export const ja: Messages = {
   detail: {
     back: "← 候補に戻る",
     startRequest: "リクエストを始める",
+    apiStarterTitle: "この API で開発を始める",
+    apiStarterBlurb: "リクエストを自分のアプリへコピーしてください。KnowTheShape は代行しません。",
+    apiStarterCurl: "cURL",
+    apiStarterFetch: "JavaScript",
+    apiStarterCopy: "コピー",
+    apiStarterCopied: "コピー済み",
+    apiStarterMissingEndpoint:
+      "公開元のサンプル URL が記録されていないため、リクエスト例を作れません。",
     method: "メソッド",
     exampleRequest: "リクエスト例",
     unknown: "不明",

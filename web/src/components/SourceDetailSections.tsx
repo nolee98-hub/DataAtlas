@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { ApiStarter } from "@/components/ApiStarter";
 import { ConnectStrip } from "@/components/ConnectStrip";
 import { EvaluationPanel } from "@/components/EvaluationPanel";
 import { VerificationPanel } from "@/components/VerificationPanel";
@@ -33,6 +34,7 @@ export function SourceDetailSections({
   const isSample = source.recordKind === "sample";
   const suspended = isVerificationSuspended(source);
   const labels = messages.detail;
+  const connectModel = buildConnectStrip(source);
 
   return (
     <>
@@ -44,7 +46,8 @@ export function SourceDetailSections({
         <div className="notice">{labels.noticeCurated}</div>
       )}
 
-      <ConnectStrip model={buildConnectStrip(source)} labels={labels} />
+      <ConnectStrip model={connectModel} labels={labels} />
+      <ApiStarter model={connectModel} labels={labels} />
 
       <div className="detail-box decide-box">
         <h4>{labels.decideTitle}</h4>

@@ -37,6 +37,7 @@ export type Messages = {
     filtersRegion: string;
     filtersCategory: string;
     filtersAccess: string;
+    filtersToggle: string;
     applyFilters: string;
     resultsOne: string;
     resultsMany: string;
@@ -63,6 +64,13 @@ export type Messages = {
   detail: {
     back: string;
     startRequest: string;
+    apiStarterTitle: string;
+    apiStarterBlurb: string;
+    apiStarterCurl: string;
+    apiStarterFetch: string;
+    apiStarterCopy: string;
+    apiStarterCopied: string;
+    apiStarterMissingEndpoint: string;
     method: string;
     exampleRequest: string;
     unknown: string;

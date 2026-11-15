@@ -5,18 +5,36 @@ alwaysApply: true
 
 # Frontend skills
 
-Owner decision (D-017): every user-facing screen is built with these two skills. Read both before creating or changing UI in `prototype/`, HTML, CSS, client JavaScript, or any later page or component.
+Owner decision (D-017): every user-facing screen is built with these two skills. Read both before creating or changing UI in `prototype/`, HTML, CSS, client JavaScript, or `web/` pages and components.
 
 1. `frontend-design` — `.agents/skills/frontend-design/SKILL.md`
 2. `frontend-ui-engineering` — `.agents/skills/frontend-ui-engineering/SKILL.md`. For interactive UI, also read `accessibility-checklist.md` in that folder.
 
+## Operating model
+
+For ordinary Phase 1 UI/UX work in the existing `web/` app:
+
+**Understand → Design → Implement → Test → Verify → Report.**
+
+Implementation is the default expected outcome. Do not stop after a design note unless a genuine owner decision, critical blocker, or governance conflict exists.
+
+## Proportionate workflow
+
+Match ceremony to change size:
+
+1. **Small change** in an existing screen (copy, spacing, state, a control, localization string, bug fix): name the job in one or two sentences, apply the existing visual system, implement, then verify the affected states and breakpoints that actually matter.
+2. **New section or meaningful interaction** on an existing page: short design intent (hierarchy, primary action, key states), then implement with `frontend-ui-engineering` checks.
+3. **New page or major visual direction**: fuller `frontend-design` plan for color, type, layout, and principles; revise generic defaults; then build.
+
+Do not require a full brainstorming workshop, multi-document product research pass, or long written plan for every UI iteration.
+
 ## Order
 
-1. Name the screen's job, who it is for, and its primary action. This product is a discovery catalog for developers, agent builders, and small SaaS teams in Asia and Southeast Asia. Records stay illustrative.
-2. Follow `frontend-design`. Write a short plan for color, type, layout, and principles. Revise any part that is a generic default for a page like this. Then build from that plan.
-3. Follow `frontend-ui-engineering`. Use the project's spacing and color, real copy, keyboard access, contrast, and empty, error, and loading states when those states exist. Check 320, 768, 1024, and 1440.
-4. D-011 and D-016 still win on truth and scope. Do not drop sample labels, claim a source is live or verified, or start the Phase 1 stack in order to satisfy these skills.
+1. Name the screen's job, who it is for, and its primary action. This product is a discovery catalog for developers, agent builders, and small SaaS teams in Asia and Southeast Asia. Records stay illustrative unless evidence supports a stronger claim.
+2. Follow `frontend-design` at a depth proportionate to the change. For small existing-app edits, reuse the established look; do not invent a new visual system.
+3. Follow `frontend-ui-engineering`. Use the project's spacing and color, real copy, keyboard access, contrast, and empty, error, and loading states when those states exist. Check 320, 768, 1024, and 1440 when the change can affect layout.
+4. D-011 still wins on truth labels. Do not drop sample labels or claim a source is live or verified without evidence. Stay inside the approved Phase 1 `web/` scope; do not use frontend polish as a reason to add accounts, MCP runtime, payments, proxy, or deploy.
 
 ## Done
 
-A frontend change is not done until the plan was followed and the verification list in `frontend-ui-engineering` is satisfied for the screens that changed.
+A frontend change is not done until the proportionate design intent was followed, the verification list in `frontend-ui-engineering` is satisfied for the screens that changed, and relevant tests were run or updated.
