@@ -19,6 +19,30 @@ Owner operating rule, 2026-11-15. Follow this before you add the next Asia sourc
 
 HK-MTR-NEXTTRAIN already has an official dataset page at `https://data.gov.hk/en-data/dataset/mtr-data2-nexttrain-data` and a documented `getSchedule.php` endpoint. Starting from a traffic capture, or treating that page as proof the endpoint works today, breaks this rule. Record the URL, the date you read it, the endpoint, the auth note, the parameters, the format, and the licence URL. Leave availability unknown until the owner authorizes a separate probe.
 
+## Required references (必須引用)
+
+Cite every document below in an Open Data API research record, and write the date you read it. A missing citation leaves that item UNKNOWN. None of these documents proves the endpoint works today. Leave availability UNKNOWN until the owner authorizes a separate probe.
+
+1. Publisher documents come first. Cite the official API docs, the data dictionary, the dataset page, and the licence URL. This repeats the Order section. A sentence in a document is not a live check.
+2. A portal page does not replace the original publisher. The DATA.GOV.HK API specification, read on 2026-11-15 at `https://data.gov.hk/en/help/api-spec`, says a portal API subset may omit information that the original dataset contains. CKAN on that portal is catalogue metadata only. The guide, also read on 2026-11-15, is `https://data.gov.hk/en/help/ckan-api-development-guide`. One package can hold many resources. Catalogue ids change. For the carpark candidate, `hk-ogcio-st_div_04-carpark-info-vacancy` is not `hk-dpo-datagovhk1-carpark-info-vacancy`.
+3. W3C Data on the Web Best Practices is the publication checklist. It is the Recommendation of 31 January 2017 at `https://www.w3.org/TR/dwbp/`. Use it to see whether metadata, licence, provenance, a quality note, a persistent URI, a machine-readable format, complete API documentation, a note on breaking changes, coverage, and an explanation of missing data are present. Do not turn the 35 practices into a pass score. The Data Quality Vocabulary is the Note of 15 December 2016 at `https://www.w3.org/TR/vocab-dqv/`. It does not define quality. It describes fitness for purpose.
+4. Five stars are a format ladder only. See `https://5stardata.info/en/` and `https://www.w3.org/2011/gld/wiki/5_Star_Linked_Data`. One star is an open licence. Three stars are an open format. Four and five stars are URIs and links. A JSON API may stop at three stars and still be a sound connection source. Five stars do not prove parameters, coverage, or freshness.
+5. DCAT 3 is a catalogue exchange vocabulary, not an admission test. It is the W3C Recommendation of 22 August 2024 at `https://www.w3.org/TR/vocab-dcat-3/`. DATA.GOV.HK speaks CKAN. Use DCAT only if a later design must exchange records with another catalogue. The 2026-11-11 assessment is `docs/research/hong-kong/metadata-and-source-registry-assessment.md`.
+6. The Open Data Charter's six principles from 2015 are government publication norms at `https://opendatacharter.org/principles/`. Read the parts on free of charge, open formats, a central portal, and no mandatory registration. The Charter is not Hong Kong law. It is not a pass or fail for this catalog.
+
+The word "open" is tested with Open Definition 2.1, dated 10 November 2015, at `https://opendefinition.org/od/2.1/en/`, against the publisher's own terms. DATA.GOV.HK terms, read on 2026-11-15 at `https://data.gov.hk/en/terms-and-conditions`, allow free commercial and non-commercial reuse with attribution, and the data is provided as is. Attribution and a disclaimer can sit beside "open". If commercial reuse is forbidden, registration is mandatory, or the terms are unread, write UNKNOWN or restricted.
+
+These are not admission gates.
+
+- FAIR measures whether research data is findable, accessible, interoperable, and reusable. It does not require an open licence. Do not use it in place of the Open Definition.
+- An ODI Open Data Certificate, read on 2026-11-15 at `https://certificates.theodi.org/about/faq`, reviews the publication process. It does not validate the data content. Automatic certificate generation is deprecated. Record a badge as a third-party signal at evidence grade C or below. Absence of a badge does not make the source bad.
+- Do not add a quality score, a star rating, or a package for this check. `ae-1.0.0` and Verification Bar B already score fitness after an authorized observation.
+- Do not expand the schema for this rule. Prose fields can hold one documented endpoint. See `docs/research/desk-research/2026-11-15-source-profile-readiness-hk-dpo-carpark-vacancy.md`.
+
+Keep the three judgments separate. Pinned official docs produce a research record only. The licence read produces an open, restricted, or UNKNOWN label. `ae-1.0.0` runs only after a separate authorized local BYOK observation. Its dimensions are HTTP, application, format, authentication, required parameters, coverage, and freshness. HTTP 200 is not application success. Public VERIFIED still needs Bar B, including publisher identity, a docs URL snapshot, a licence URL snapshot, and an unexpired `fresh_until`. VERIFIED does not guarantee continued availability. A dataset page, a W3C match, or a star count is not that proof.
+
+This section does not add a decision-log number.
+
 ## Still in force
 
 BYOK. No proxy. No key custody. Do not claim a source is live, verified, or available unless a separate authorized check supports that claim. Do not publish the other suspended Hong Kong sources under this rule.
