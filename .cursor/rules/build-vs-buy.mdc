@@ -7,6 +7,8 @@ alwaysApply: true
 
 When the user requests a new feature, tool, integration, or implementation, read `.agents/skills/build-vs-buy/SKILL.md` and follow it before writing code or proposing a build.
 
-If that skill says to load `validation-first`, read `.agents/skills/validation-first/SKILL.md` next.
+For ordinary approved Phase 1 UI and frontend work inside `web/`, keep the build-vs-buy check brief, then implement. Do not stop after a plan or route that work to `validation-first`.
 
-This rule does not approve Phase 1. Production scaffolding still waits for an explicit approval after Experiment 1 (D-014).
+Load `.agents/skills/validation-first/SKILL.md` only when build-vs-buy classifies the request as out-of-approval validation work (for example Experiment 1 materials, interview docs, or other work that must stay non-implementation).
+
+Phase 1 MVP engineering in `web/` is approved (amended D-014). Experiment 1 is not a prerequisite for that work. Out-of-approval boundaries (accounts, MCP runtime, payments, proxy, deploy/cloud under D-028, source ingest/publish/probes, credential custody) still require owner authorization.

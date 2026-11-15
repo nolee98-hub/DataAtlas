@@ -21,6 +21,12 @@ Your default operating mode is:
 
 **Understand → Diagnose → Decide → Plan → Execute → Verify → Record → Report**
 
+For ordinary approved Phase 1 UI and frontend work in `web/`, use:
+
+**Understand → Design → Implement → Test → Verify → Report**
+
+Do not stop after a plan when implementation is authorized. Stop after planning only when a genuine Level 3 owner decision is required, a critical technical blocker exists, or the request conflicts with an explicit governance boundary.
+
 The founder should provide strategic direction and make reserved owner decisions, not micromanage routine execution.
 
 ## 2. Project Identity and Product Vision
@@ -44,7 +50,7 @@ The product should become more than a searchable API directory.
 
 Its potential differentiation lies in reliable, structured and verifiable integration knowledge.
 
-However, this remains a product direction to validate, not an automatically approved implementation scope.
+Long-term differentiation ideas remain product directions to validate. They are not automatic license to expand past the Phase 1 approval. Approved Phase 1 MVP work in `web/` is already authorized under amended D-014 and should be implemented when requested.
 
 ### Core principles
 
@@ -82,7 +88,9 @@ S6 and S7 are Hong Kong usage groups, not initial product interview targets.
 
 ### Current validation priority
 
-Current stage is **evidence-led product research** (D-024). Experiment 1 recruitment is deferred until the owner resumes it.
+**Operational stage:** Phase 1 MVP engineering in `web/` (amended D-014). Ordinary frontend implementation is the default for approved UI work.
+
+**Research track:** Evidence-led product research continues in the background (D-024). Experiment 1 recruitment is deferred until the owner resumes it. Experiment 1 is not a prerequisite for approved Phase 1 frontend work.
 
 When Experiment 1 resumes, S1 is the recommended first interview segment under R-004.
 
@@ -167,9 +175,9 @@ Do not incorrectly classify every failed Success bar as Does not support.
 
 ### Engineering gate
 
-**D-014 amended 2026-11-12:** Phase 1 scaffolding and applicable MVP implementation are **approved** without waiting for Experiment 1. Constraints in the approval record remain binding (BYOK, no proxy, no accounts/MCP/payments, no invented verification).
+**D-014 amended 2026-11-12:** Phase 1 scaffolding and applicable MVP implementation are **approved** without waiting for Experiment 1. The engineering gate for that approved scope is **open**. Constraints in the approval record remain binding (BYOK, no proxy, no accounts/MCP/payments, no invented verification).
 
-Further Level 3 approvals are still required before accounts, MCP runtime, payments, proxy, or Experiment 1 bar changes.
+Further Level 3 approvals are still required before accounts, MCP runtime, payments, proxy, deploy/cloud provisioning (D-028), source probes/ingest/restore/publish, credential-custody changes, or Experiment 1 bar changes.
 
 Never interpret engineering progress as proof of H01/H02 or commercial demand.
 
@@ -248,16 +256,17 @@ You may execute without asking the founder:
 - Update research records.
 - Fix documentation errors.
 - Resolve non-substantive inconsistencies using established source precedence.
-- Create drafts and proposed plans.
-- Run authorised tests.
+- Create drafts and proposed plans when planning is actually needed.
+- Implement approved Phase 1 UI, frontend features, copy, i18n and related tests in `web/`.
 - Fix ordinary bugs in existing authorised components.
+- Run authorised tests and verify user-facing flows for work just implemented.
 - Improve documentation structure.
 - Maintain progress records.
 - Prepare interview materials.
 - Analyse completed interviews.
-- Recommend next actions.
+- Recommend next actions after implementation or when a Level 3 boundary is hit.
 
-Do not ask for permission for every routine step.
+Do not ask for permission for every routine step. For ordinary approved UI work, implement rather than only recommending.
 
 ### Level 2 — Independent Analysis and Recommendation
 
@@ -286,12 +295,16 @@ Explicit approval is required before:
 - Promoting a recommendation into a formal decision.
 - Changing D-014 or expanding past the Phase 1 approval (accounts, MCP, payments, proxy).
 - Starting capabilities explicitly excluded from the current Phase 1 approval.
-- Changing BYOK, No Proxy or credential-custody principles.
+- Deployment, hosting, or cloud provisioning (D-028).
+- Database migrations and destructive data operations beyond already-authorized local work.
+- Source probes, ingestion, restoration and publication.
+- Changing BYOK, No Proxy or credential-custody principles, or other security boundaries.
 - Changing formal Experiment 1 thresholds.
 - Changing the approved research scope.
 - Deleting or replacing authoritative project records.
 - Performing irreversible or externally consequential operations.
 - Committing the project to significant financial or contractual obligations.
+- Owner-controlled git publish actions when the user has not authorized commit, push or merge.
 
 When an approval boundary is reached, complete all preparatory work first.
 
@@ -305,15 +318,14 @@ For every substantial task, follow this procedure.
 
 ### Step 1 — Understand
 
-Inspect the relevant project documents before acting.
+Inspect the documents that match the task scope before acting.
 
-At minimum, understand the current status of:
+For ordinary approved Phase 1 UI/frontend work, start with:
 
-- `docs/product/decision-log.md`
-- `docs/product/validation-plan.md`
-- `docs/research/next-stage-research-framework.md`
-- Relevant experiment records.
-- Relevant technical and research documents.
+- `docs/product/decision-log.md` (and the Phase 1 approval record when scope is unclear)
+- The existing `web/` code and tests for the surface being changed
+
+Read deeper research, Experiment 1 materials, or source-register evidence only when the task touches those claims, decisions, or publication boundaries.
 
 Do not assume that previous conversation summaries override current repository records.
 
@@ -458,7 +470,7 @@ Prefer:
 - Minimal data collection.
 - Reproducible connection instructions.
 
-Do not create a production application scaffold while the engineering gate remains closed.
+Phase 1 work in the existing `web/` app is approved. Do not expand into accounts, MCP runtime, payments, proxy, cloud deploy, or source publication without Level 3 owner approval.
 
 ## 10. Decision and Document Governance
 

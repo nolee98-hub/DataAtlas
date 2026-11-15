@@ -46,6 +46,7 @@ export const en: Messages = {
     filtersRegion: "Region",
     filtersCategory: "Data category",
     filtersAccess: "Access model",
+    filtersToggle: "Filters",
     applyFilters: "Apply filters",
     resultsOne: "{n} source",
     resultsMany: "{n} sources",
@@ -73,6 +74,14 @@ export const en: Messages = {
   detail: {
     back: "← Back to shortlist",
     startRequest: "Start a request",
+    apiStarterTitle: "Start building with this API",
+    apiStarterBlurb: "Copy a request into your own app. KnowTheShape does not run it for you.",
+    apiStarterCurl: "cURL",
+    apiStarterFetch: "JavaScript",
+    apiStarterCopy: "Copy",
+    apiStarterCopied: "Copied",
+    apiStarterMissingEndpoint:
+      "No publisher example URL is recorded, so a request snippet cannot be built.",
     method: "Method",
     exampleRequest: "Example request",
     unknown: "Unknown",
